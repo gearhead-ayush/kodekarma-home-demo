@@ -1,0 +1,26 @@
+{
+  "name": "kodekarma-home-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static, homepage-only preview of the KodeKarma AI-era redesign. No backend.",
+  "scripts": {
+    "dev": "next dev -p 3005",
+    "build": "next build",
+    "preview": "npx --yes serve@14.2.4 out -l 4000"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "3.14.0",
+    "framer-motion": "11.11.17",
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.15",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "postcss": "8.4.41",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.5.4"
+  }
+}

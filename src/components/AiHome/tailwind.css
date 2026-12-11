@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Scoped reset for the AI homepage (preflight is disabled globally so
+   the Mantine app is untouched). Everything here is under `.kk-ai`.
+   ------------------------------------------------------------------ */
+@layer base {
+  .kk-ai :where(h1, h2, h3, h4, h5, p, ul, ol, li, figure, blockquote, dl, dd) {
+    margin: 0;
+    padding: 0;
+  }
+
+  .kk-ai :where(h1, h2, h3, h4, h5) {
+    font-weight: 600;
+  }
+
+  .kk-ai :where(ul, ol) {
+    list-style: none;
+  }
+
+  .kk-ai :where(button) {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .kk-ai :where(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .kk-ai :where(code, pre) {
+    white-space: inherit;
+    overflow: visible;
+  }
+
+  .kk-ai ::selection {
+    background: #8b7cff;
+    color: #05060f;
+  }
+
+  .kk-ai section[id] {
+    scroll-margin-top: 72px;
+  }
+
+  /* Homepage-only overrides of global chrome (cursor glow, header). */
+  body:has(.kk-ai) {
+    background: #05060f;
+  }
+
+  body:has(.kk-ai)::before {
+    display: none;
+  }
+
+  body:has(.kk-ai) [data-scrolled] {
+    background: rgba(5, 6, 15, 0.72);
+    border-bottom-color: rgba(139, 124, 255, 0.12);
+  }
+}
+
+@layer components {
+  .aih-focus {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-iris focus-visible:ring-offset-2 focus-visible:ring-offset-ink;
+  }
+
+  /* Gradient text: violet → blue → cyan, slowly shimmering */
+  .aih-grad-text {
+    background-image: linear-gradient(90deg, #a78bfa 0%, #8b7cff 25%, #38bdf8 55%, #22d3ee 75%, #a78bfa 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    @apply animate-shimmer;
+  }
+
+  /* Frosted glass surface */
+  .aih-glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+    border: 1px solid rgba(160, 170, 255, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 20px 60px -30px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .aih-glass-hover {
+    @apply transition-[border-color,box-shadow,transform] duration-300;
+  }
+
+  .aih-glass-hover:hover {
+    border-color: rgba(139, 124, 255, 0.4);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 0 0 1px rgba(139, 124, 255, 0.1),
+      0 24px 70px -30px rgba(109, 91, 255, 0.45);
+  }
+
+  /* 1px gradient border via mask (element must be position: relative) */
+  .aih-grad-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.9), rgba(34, 211, 238, 0.6) 45%, rgba(255, 255, 255, 0.05) 80%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Soft aurora glow behind an element (element must be position: relative) */
+  .aih-glow::after {
+    content: '';
+    position: absolute;
+    inset: 8% 4%;
+    z-index: -1;
+    border-radius: 40px;
+    background: linear-gradient(120deg, rgba(109, 91, 255, 0.55), rgba(34, 211, 238, 0.4));
+    filter: blur(60px);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .aih-btn-primary {
+    @apply aih-focus relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold text-white transition-[transform,box-shadow] duration-200 hover:-translate-y-px;
+    background: linear-gradient(110deg, #6d5bff 0%, #8b7cff 40%, #3b82f6 75%, #22d3ee 100%);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+      0 10px 30px -10px rgba(109, 91, 255, 0.8);
+  }
+
+  .aih-btn-primary:hover {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+      0 14px 40px -10px rgba(34, 211, 238, 0.6);
+  }
+
+  .aih-btn-ghost {
+    @apply aih-focus aih-glass inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium text-paper transition-colors duration-200 hover:border-iris/50;
+  }
+
+  .aih-chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-iris/25 bg-iris/[0.08] px-3 py-1 font-mono text-[11px] text-paper-muted;
+  }
+
+  .aih-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 255, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .aih-dots-bg {
+    background-image: radial-gradient(rgba(180, 190, 255, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* ---------------- Aurora blobs ---------------- */
+  .aih-aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    /* fade every edge so the glow never ends in a hard line */
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 40%, transparent 100%);
+  }
+
+  .aih-aurora > span {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    mix-blend-mode: screen;
+    animation: aih-drift 22s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+@keyframes aih-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(6%, -4%, 0) scale(1.12);
+  }
+
+  100% {
+    transform: translate3d(-5%, 5%, 0) scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kk-ai *,
+  .kk-ai *::before,
+  .kk-ai *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

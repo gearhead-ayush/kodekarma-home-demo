@@ -11,6 +11,8 @@ const LINES = [
   'Have you tried turning the **context window** off and on?',
   'Hallucinations: **0**. Confidence: **suspiciously high**.',
   'psst… the **human** is still the senior engineer here.',
+  'Your monolith called. It wants a **load balancer**.',
+  'I can write the code. **You** decide where the cache goes.',
 ];
 
 /**

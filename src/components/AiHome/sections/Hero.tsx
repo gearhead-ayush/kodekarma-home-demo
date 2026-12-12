@@ -14,7 +14,7 @@ const HeroAgentEditor = dynamic(() => import('./HeroAgentEditor'), {
 const NeuralField = dynamic(() => import('../visuals/NeuralField'), { ssr: false });
 const KarmaBot = dynamic(() => import('../visuals/KarmaBot'), { ssr: false });
 
-const LINE_A = 'Engineers who build with AI will replace engineers who don’t.';
+const LINE_A = 'Engineers who design systems and build with AI will replace those who don’t.';
 const LINE_B = 'Become the first kind.';
 const WORD_STEP = 0.075;
 
@@ -61,11 +61,11 @@ export default function Hero() {
 
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div>
-          <Eyebrow>now streaming: the rest of your career</Eyebrow>
+          <Eyebrow>system design + ai · 2026 edition</Eyebrow>
 
           <h1
             id="hero-title"
-            className="mt-6 font-display text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] text-paper sm:text-[46px] lg:text-[52px]"
+            className="mt-6 font-display text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] text-paper [text-wrap:balance] sm:text-[46px] lg:text-[52px]"
           >
             <Streamed text={LINE_A} start={0.15} />{' '}
             <motion.span
@@ -97,14 +97,15 @@ export default function Hero() {
           >
             <p className="mt-7 max-w-xl text-[16px] leading-relaxed text-paper-muted">
               AI isn&apos;t coming for your job. It&apos;s coming for the{' '}
-              <span className="text-paper">boring parts</span> of it. KodeKarma teaches you
-              everything that&apos;s left (LLMs, RAG, agents, evals and AI system design) so
-              you&apos;re the one holding the leash.
+              <span className="text-paper">boring parts</span> of it. KodeKarma teaches the two
+              skills that are left: <span className="text-paper">system design</span> (scale,
+              caching, queues, databases) and <span className="text-paper">AI engineering</span>{' '}
+              (LLMs, RAG, agents, evals), and how to combine them to build systems that hold up.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href={LINKS.courses} className="aih-btn-primary">
-                Explore AI courses <ArrowRight />
+                Explore courses <ArrowRight />
               </Link>
               <Link href="#live" className="aih-btn-ghost">
                 Join a live session
@@ -116,7 +117,7 @@ export default function Hero() {
                 <span className="text-signal">✓</span> live with practitioners
               </li>
               <li>
-                <span className="text-signal">✓</span> no PhD in linear algebra
+                <span className="text-signal">✓</span> system design + AI, together
               </li>
               <li>
                 <span className="text-signal">✓</span> zero doom-posting

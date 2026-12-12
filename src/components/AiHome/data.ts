@@ -37,31 +37,38 @@ export const SHIFT_ROWS = [
     after: 'Orchestrating agents that write, test and refactor, then reviewing them like a slightly suspicious tech lead.',
   },
   {
-    label: 'what you build',
-    before: 'CRUD app #3. With a dark-mode toggle this time.',
-    after: 'RAG pipelines, agents and eval harnesses. Software that reasons. (Mostly.)',
+    label: 'how you think about scale',
+    before: 'One server, one database, and a prayer.',
+    after: 'Load balancers, caches, queues and GPUs, each one placed on purpose.',
   },
   {
-    label: 'how you debug',
-    before: "console.log('here'). console.log('here2'). console.log('WHY').",
-    after: 'Reading agent traces to find exactly which step went off the rails, and why.',
+    label: 'what you build',
+    before: 'CRUD app #3. With a dark-mode toggle this time.',
+    after: 'RAG pipelines and agents on a backbone that survives real traffic. Software that reasons. (Mostly.)',
   },
   {
     label: 'what makes you senior',
     before: 'Knowing a framework’s API by heart.',
-    after: 'Knowing when the model is confidently wrong, and proving it with evals.',
+    after: 'Designing systems for 10M users, and knowing when the model inside them is confidently wrong.',
   },
 ];
 
-/* ---------------- 02 · Skill map ---------------- */
+/* ---------------- 03 · Skill map ---------------- */
 
 export type SkillId =
+  // system design stack
+  | 'sdbasics'
+  | 'caching'
+  | 'data'
+  | 'queues'
+  | 'apis'
+  // AI stack
   | 'fundamentals'
   | 'prompting'
   | 'coding'
   | 'rag'
   | 'agents'
-  | 'serving'
+  // where they meet
   | 'sysdesign'
   | 'evals'
   | 'ship';
@@ -72,26 +79,83 @@ export interface Skill {
   /** Position in a 1000 × 640 layout space. */
   x: number;
   y: number;
+  /** Which stack the skill belongs to. */
+  stack: 'system design' | 'ai engineering' | 'where they meet';
   layer: string;
   why: string;
   topics: string[];
 }
 
 export const SKILLS: Skill[] = [
+  // ── System design stack (left) ──
+  {
+    id: 'sdbasics',
+    label: 'System design fundamentals',
+    x: 250,
+    y: 575,
+    stack: 'system design',
+    layer: 'foundation',
+    why: 'Every large system is built from the same few ideas: spread the load, keep copies, fail gracefully. Learn them once, use them for your whole career.',
+    topics: ['horizontal vs vertical scaling', 'load balancing', 'latency vs throughput', 'CAP & consistency', 'back-of-envelope estimates'],
+  },
+  {
+    id: 'caching',
+    label: 'Caching & CDNs',
+    x: 100,
+    y: 445,
+    stack: 'system design',
+    layer: 'core',
+    why: 'The fastest request is the one you never make. Caching is how systems stay fast and cheap, and invalidation is how they stay correct.',
+    topics: ['cache-aside & write-through', 'eviction (LRU / LFU)', 'Redis', 'CDNs & edge', 'cache invalidation (the hard part)'],
+  },
+  {
+    id: 'data',
+    label: 'Databases & sharding',
+    x: 390,
+    y: 445,
+    stack: 'system design',
+    layer: 'core',
+    why: 'Data outlives code. How you store, index, replicate and split it decides how far your system can grow before it falls over.',
+    topics: ['SQL vs NoSQL', 'indexing', 'replication', 'sharding & partitioning', 'consistency trade-offs'],
+  },
+  {
+    id: 'queues',
+    label: 'Queues & async',
+    x: 100,
+    y: 300,
+    stack: 'system design',
+    layer: 'systems',
+    why: 'When traffic spikes, queues are the shock absorbers. They decouple services and let slow work, like LLM calls, happen safely in the background.',
+    topics: ['Kafka & message queues', 'pub-sub & fan-out', 'retries & idempotency', 'back-pressure', 'event-driven design'],
+  },
+  {
+    id: 'apis',
+    label: 'APIs & rate limiting',
+    x: 390,
+    y: 300,
+    stack: 'system design',
+    layer: 'systems',
+    why: 'Every service, and every AI agent tool, is an API. Design them well, protect them with limits, and your system survives its own success.',
+    topics: ['REST vs gRPC vs WebSockets', 'rate limiting & quotas', 'pagination', 'idempotency keys', 'auth at the edge'],
+  },
+
+  // ── AI stack (right) ──
   {
     id: 'fundamentals',
     label: 'LLM fundamentals',
-    x: 500,
+    x: 750,
     y: 575,
+    stack: 'ai engineering',
     layer: 'foundation',
-    why: 'Everything sits on this. If you can’t reason about tokens and context, you can’t debug, budget or design anything built on a model. You’ll just be vibing.',
+    why: 'Everything AI sits on this. If you can’t reason about tokens and context, you can’t debug, budget or design anything built on a model. You’ll just be vibing.',
     topics: ['tokens & tokenizers', 'context windows', 'embeddings', 'sampling & temperature', 'model trade-offs'],
   },
   {
     id: 'prompting',
-    label: 'Prompt & context engineering',
-    x: 270,
+    label: 'Prompt & context',
+    x: 610,
     y: 445,
+    stack: 'ai engineering',
     layer: 'core',
     why: 'The model only knows what you put in front of it. Deciding what goes in the context window, and in what shape, is most of the job.',
     topics: ['system prompts', 'structured output', 'few-shot design', 'context budgeting', 'prompt injection'],
@@ -99,87 +163,93 @@ export const SKILLS: Skill[] = [
   {
     id: 'coding',
     label: 'AI-assisted coding',
-    x: 735,
+    x: 885,
     y: 445,
+    stack: 'ai engineering',
     layer: 'core',
     why: 'Your day job changes first. Delegate to coding agents, review their diffs like you mean it, and ship faster without shipping worse.',
     topics: ['agentic IDE workflows', 'spec → plan → diff', 'reviewing AI code', 'test-first prompting', 'when not to use AI'],
   },
   {
     id: 'rag',
-    label: 'RAG & vector databases',
-    x: 150,
+    label: 'RAG & vector DBs',
+    x: 610,
     y: 300,
+    stack: 'ai engineering',
     layer: 'systems',
-    why: 'Models don’t know your data. Retrieval is how you ground them in it, and retrieval quality quietly decides answer quality.',
+    why: 'Models don’t know your data. Retrieval grounds them in it. And a vector database is still a database, so everything from the left stack applies.',
     topics: ['chunking strategies', 'vector indexes', 'hybrid search', 'reranking', 'citations & grounding'],
   },
   {
     id: 'agents',
     label: 'Agents & tool use',
-    x: 500,
+    x: 885,
     y: 300,
+    stack: 'ai engineering',
     layer: 'systems',
-    why: 'Agents turn a model into software that acts. That means tools, loops, memory, and brand-new ways for things to go wrong at 3am.',
+    why: 'Agents turn a model into software that acts. Every tool an agent calls is an API, so the same rules about limits, retries and failure apply.',
     topics: ['function calling', 'MCP servers', 'planning loops', 'multi-agent systems', 'sandboxing & permissions'],
   },
-  {
-    id: 'serving',
-    label: 'Fine-tuning & serving',
-    x: 850,
-    y: 300,
-    layer: 'systems',
-    why: 'Know when to fine-tune, when not to, and what a GPU actually costs, so “let’s train our own model” becomes a decision, not a vibe.',
-    topics: ['LoRA & PEFT', 'distillation', 'quantization', 'batching & KV cache', 'GPU cost maths'],
-  },
+
+  // ── Where they meet (top) ──
   {
     id: 'sysdesign',
     label: 'AI system design',
-    x: 300,
+    x: 320,
     y: 150,
+    stack: 'where they meet',
     layer: 'architecture',
-    why: 'How ChatGPT, Copilot and AI search actually hold up at scale: streaming, caching, guardrails, and keeping the cloud bill below your salary.',
-    topics: ['streaming architectures', 'semantic caching', 'rate limiting LLM APIs', 'guardrails', 'cost per request'],
+    why: 'Where the two stacks meet. Designing ChatGPT, Copilot or AI search means load balancers and caches and also tokens, GPUs and guardrails, at 10M users.',
+    topics: ['streaming at scale', 'semantic caching', 'rate limiting LLM APIs', 'GPU serving & batching', 'cost per request'],
   },
   {
     id: 'evals',
-    label: 'Evals, observability & LLMOps',
-    x: 700,
+    label: 'Evals & LLMOps',
+    x: 690,
     y: 150,
+    stack: 'where they meet',
     layer: 'architecture',
-    why: 'Non-deterministic systems need a new kind of testing. Evals are the unit tests of AI engineering, and most teams are still skipping them.',
+    why: 'Non-deterministic systems need a new kind of testing and monitoring. Evals are the unit tests of AI engineering, and most teams still skip them.',
     topics: ['golden datasets', 'LLM-as-judge', 'tracing & spans', 'regression gates in CI', 'drift & cost monitoring'],
   },
   {
     id: 'ship',
-    label: 'Building & shipping AI products',
+    label: 'Shipping AI at scale',
     x: 500,
     y: 45,
+    stack: 'where they meet',
     layer: 'outcome',
-    why: 'The point of all of it: something people actually use. Scoping, UX for uncertainty, and iterating on real usage, not demo-day magic.',
-    topics: ['scoping AI features', 'UX for streaming & errors', 'human-in-the-loop', 'feedback loops', 'launch checklists'],
+    why: 'The point of all of it: an AI product that real people use, at real scale, without falling over or bankrupting you.',
+    topics: ['scoping AI features', 'UX for streaming & errors', 'human-in-the-loop', 'capacity planning', 'launch checklists'],
   },
 ];
 
 export const SKILL_EDGES: Array<[SkillId, SkillId]> = [
+  // system design stack
+  ['sdbasics', 'caching'],
+  ['sdbasics', 'data'],
+  ['caching', 'queues'],
+  ['data', 'apis'],
+  ['queues', 'sysdesign'],
+  ['apis', 'sysdesign'],
+  // AI stack
   ['fundamentals', 'prompting'],
   ['fundamentals', 'coding'],
-  ['fundamentals', 'serving'],
   ['prompting', 'rag'],
-  ['prompting', 'agents'],
   ['coding', 'agents'],
   ['rag', 'sysdesign'],
   ['rag', 'evals'],
-  ['agents', 'sysdesign'],
   ['agents', 'evals'],
-  ['serving', 'sysdesign'],
-  ['serving', 'evals'],
+  ['agents', 'sysdesign'],
+  // bridges between the stacks
+  ['data', 'rag'],
+  ['apis', 'agents'],
+  // outcome
   ['sysdesign', 'ship'],
   ['evals', 'ship'],
-  ['coding', 'ship'],
 ];
 
-/* ---------------- 03 · Tracks ---------------- */
+/* ---------------- 04 · Tracks ---------------- */
 
 export interface Track {
   id: string;
@@ -197,9 +267,21 @@ export interface Track {
 
 export const TRACKS: Track[] = [
   {
+    id: 'system-design-foundations',
+    title: 'System Design Foundations',
+    promise: 'Start here. The ideas every large system is built on.',
+    level: 1,
+    levelLabel: 'Beginner → Intermediate',
+    duration: '6 weeks',
+    modules: 20,
+    build: 'Design docs for a URL shortener, a chat app and a news feed, reviewed live by practitioners.',
+    skills: ['sdbasics', 'caching', 'data', 'queues', 'apis'],
+    href: LINKS.courses,
+  },
+  {
     id: 'ai-assisted-coding',
     title: 'AI-Assisted Coding',
-    promise: 'Start here. Change how you work this week, not “someday”.',
+    promise: 'Change how you work this week, not “someday”.',
     level: 1,
     levelLabel: 'All levels',
     duration: '2 weeks',
@@ -229,24 +311,24 @@ export const TRACKS: Track[] = [
     duration: '5 weeks',
     modules: 16,
     build: 'A research agent with MCP tools, memory, guardrails and a trace viewer to debug every step.',
-    skills: ['agents', 'evals'],
+    skills: ['agents', 'evals', 'apis'],
     href: LINKS.courses,
   },
   {
     id: 'ai-system-design',
     title: 'AI System Design',
-    promise: 'Design the systems behind ChatGPT, Copilot and AI search, at scale.',
+    promise: 'The capstone, where both halves meet: design ChatGPT, Copilot and AI search at scale.',
     level: 3,
     levelLabel: 'Advanced',
     duration: '6 weeks',
     modules: 20,
     build: 'Production-grade design docs for an AI assistant, a coding copilot and an AI search engine.',
-    skills: ['sysdesign', 'serving', 'evals', 'ship'],
+    skills: ['sysdesign', 'evals', 'ship', 'caching', 'queues'],
     href: LINKS.courses,
   },
 ];
 
-/* ---------------- 04 · Live sessions ---------------- */
+/* ---------------- 05 · Live sessions ---------------- */
 
 /**
  * PLACEHOLDER: sample topics only. Replace titles, hosts, dates and links
@@ -256,6 +338,13 @@ export const LIVE_SESSIONS = [
   {
     title: 'Build a RAG app from zero to deployed, live',
     format: 'Live build',
+    duration: '90 min',
+    host: '[Host name]',
+    when: '[Date] · [Time IST]',
+  },
+  {
+    title: 'Design WhatsApp-scale chat, live: queues, presence and fan-out',
+    format: 'System design',
     duration: '90 min',
     host: '[Host name]',
     when: '[Date] · [Time IST]',
@@ -378,7 +467,7 @@ export const TESTIMONIALS: Testimonial[] = [
 export const MANIFESTO = [
   'The job didn’t disappear. It moved up a layer.',
   'The engineers who thrive next won’t be the ones who type the fastest. The model types faster anyway.',
-  'They’ll be the ones who know what to build, what to hand to a model, and how to prove it works.',
+  'They’ll be the ones who can design systems that survive real traffic, know what to hand to a model, and prove it works.',
   'That’s a skill. Skills can be learned.',
 ];
 
@@ -398,8 +487,12 @@ export const FAQS = [
     a: 'A practitioner builds or designs something real on screen while you follow along, then stays for open Q&A. Small enough to ask questions, structured enough to actually learn something. [PLACEHOLDER: confirm format, batch size and recordings policy.]',
   },
   {
+    q: 'Why system design and AI together?',
+    a: 'Because that’s what the job now is. Every serious AI product is a distributed system: load balancers, caches, queues and databases, with a model in the middle. Engineers who only know prompts can’t make it scale, and engineers who only know system design can’t make it smart. We teach both, then put them together in AI system design.',
+  },
+  {
     q: 'Who is this for?',
-    a: 'Software engineers with 0–8 years of experience who can feel the job changing and want a clear plan; students and fresh grads who want to start their career on the right side of the shift; and engineers moving into AI engineering: LLM apps, agents and AI infrastructure.',
+    a: 'Software engineers with 0–8 years of experience who can feel the job changing and want a clear plan; students and fresh grads who want to start their career on the right side of the shift; engineers levelling up to senior, where system design is the bar; and engineers moving into AI engineering: LLM apps, agents and AI infrastructure.',
   },
   {
     q: 'How is this different from YouTube tutorials?',

@@ -89,8 +89,8 @@ export default function AiFooter() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-paper-muted">
-              Where engineers get ready for software engineering in the AI era. No robots were
-              harmed in the making of these courses.
+              Where engineers learn system design and AI engineering, together. No robots
+              were harmed in the making of these courses.
             </p>
 
             <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-signal/20 bg-signal/[0.06] px-3 py-1 font-mono text-[11px] text-paper-muted">

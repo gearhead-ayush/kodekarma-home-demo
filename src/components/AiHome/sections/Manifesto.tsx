@@ -104,7 +104,7 @@ export default function Manifesto() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href={LINKS.courses} className="aih-btn-primary px-7 py-3.5">
-                Explore AI courses <ArrowRight />
+                Explore courses <ArrowRight />
               </Link>
               <Link href={LINKS.live} className="aih-btn-ghost px-7 py-3.5">
                 Join a live session

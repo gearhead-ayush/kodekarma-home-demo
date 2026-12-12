@@ -41,10 +41,10 @@ export default function Tracks() {
           <>
             One route.
             <br />
-            <span className="aih-grad-text">Four stops.</span>
+            <span className="aih-grad-text">Five stops.</span>
           </>
         }
-        intro="Each track unlocks the next. Each one ends with something you actually built, not a certificate you’ll forget to add to LinkedIn."
+        intro="System design first, AI engineering next, then both together in the capstone. Every track ends with something you actually built, not a certificate you’ll forget to add to LinkedIn."
       />
 
       <ol ref={listRef} className="relative mt-12 md:mt-14">

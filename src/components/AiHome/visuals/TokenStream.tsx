@@ -4,13 +4,17 @@ import { cx } from '../primitives';
 
 /** Tokens with fake-but-plausible log-prob confidences: the "model output" motif. */
 const ROW_A = [
+  ['load_balancer', 0.97],
   ['attention', 0.98],
   ['embeddings', 0.94],
+  ['sharding', 0.92],
   ['▸ tool_call', 0.91],
   ['RAG', 0.97],
+  ['p99_latency', 0.9],
   ['context_window', 0.89],
   ['agents', 0.96],
   ['evals', 0.93],
+  ['CAP_theorem', 0.88],
   ['MCP', 0.9],
   ['temperature=0.2', 0.88],
   ['vector_db', 0.95],
@@ -18,13 +22,17 @@ const ROW_A = [
 
 const ROW_B = [
   ['<|system|>', 0.99],
+  ['message_queue', 0.93],
   ['fine-tuning', 0.86],
   ['KV-cache', 0.92],
+  ['cache_hit', 0.96],
   ['guardrails', 0.94],
   ['semantic_cache', 0.9],
+  ['rate_limiter', 0.94],
   ['streaming…', 0.97],
   ['LLM-as-judge', 0.87],
   ['reranker', 0.91],
+  ['replication', 0.89],
   ['multi-agent', 0.89],
   ['tokens/sec', 0.95],
 ] as const;

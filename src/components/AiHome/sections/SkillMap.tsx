@@ -46,7 +46,7 @@ function SkillDetail({ skill }: { skill: Skill }) {
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.25 }}
     >
-      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">layer · {skill.layer}</p>
+      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">{skill.stack} · {skill.layer}</p>
       <h3 className="mt-3 font-display text-[24px] font-semibold leading-tight tracking-[-0.03em] text-paper">{skill.label}</h3>
       <p className="mt-4 text-[15px] leading-relaxed text-paper-muted">{skill.why}</p>
       <ul className="mt-6 flex flex-wrap gap-2">
@@ -67,7 +67,7 @@ function SkillDetail({ skill }: { skill: Skill }) {
 
 export default function SkillMap() {
   const reduce = useReducedMotion();
-  const [active, setActive] = useState<SkillId>('agents');
+  const [active, setActive] = useState<SkillId>('sysdesign');
   const near = useMemo(() => neighbours(active), [active]);
   const cloud = useCloud();
   const mapRef = useRef<HTMLDivElement>(null);
@@ -88,12 +88,12 @@ export default function SkillMap() {
         label="the skill map"
         title={
           <>
-            Nine skills.
+            Two stacks.
             <br />
-            <span className="aih-grad-text">One new stack.</span>
+            <span className="aih-grad-text">One engineer.</span>
           </>
         }
-        intro="Think of it as a dependency graph for your career. Install from the bottom up, no --force required. Select any skill to see what it covers and where we teach it."
+        intro="System design on the left, AI engineering on the right. They meet at the top, in AI system design, where the most interesting work is. Install from the bottom up, no --force required."
       />
 
       <div className="mt-12 grid gap-8 md:mt-14 lg:grid-cols-[1fr_340px] lg:gap-12">
@@ -153,6 +153,17 @@ export default function SkillMap() {
               );
             })}
           </svg>
+
+          {/* Stack labels */}
+          <span aria-hidden className="pointer-events-none absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.2em] text-iris">
+            ← system design
+          </span>
+          <span aria-hidden className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.2em] text-signal">
+            ai engineering →
+          </span>
+          <span aria-hidden className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.2em] text-paper-muted">
+            ↑ where they meet
+          </span>
 
           {/* Nodes */}
           {SKILLS.map((s, i) => {

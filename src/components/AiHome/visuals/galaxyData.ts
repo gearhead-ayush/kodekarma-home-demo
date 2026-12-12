@@ -11,7 +11,17 @@ export const CLUSTERS: Cluster[] = [
     name: 'ai engineering',
     color: [34, 211, 238],
     center: [0.15, -0.85, 0.1],
-    words: ['LLM', 'RAG', 'agents', 'embeddings', 'evals', 'MCP', 'fine-tuning', 'prompts', 'tokens'],
+    words: [
+      'LLM',
+      'RAG',
+      'agents',
+      'embeddings',
+      'evals',
+      'MCP',
+      'fine-tuning',
+      'prompts',
+      'tokens',
+    ],
   },
   {
     name: 'frontend',
@@ -33,4 +43,7 @@ export const CLUSTERS: Cluster[] = [
   },
 ];
 
-export const GALAXY_LEGEND = CLUSTERS.map((c) => ({ name: c.name, color: `rgb(${c.color.join(',')})` }));
+export const GALAXY_LEGEND = CLUSTERS.map((c) => ({
+  name: c.name,
+  color: `rgb(${c.color.join(',')})`,
+}));

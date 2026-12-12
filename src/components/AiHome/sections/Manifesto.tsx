@@ -44,7 +44,7 @@ export default function Manifesto() {
     <>
       <section aria-labelledby="manifesto-title" className="px-4 py-20 sm:px-6 md:py-28 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <Eyebrow index="07">manifesto</Eyebrow>
+          <Eyebrow index="09">manifesto</Eyebrow>
           <h2 id="manifesto-title" className="sr-only">
             Manifesto
           </h2>
@@ -87,7 +87,10 @@ export default function Manifesto() {
       >
         <div className="aih-grad-border relative isolate mx-auto max-w-6xl overflow-hidden rounded-[32px] bg-ink-850 px-6 py-14 md:px-14 md:py-16">
           <Aurora intensity={0.9} />
-          <NeuralField density={0.7} className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-70 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+          <NeuralField
+            density={0.7}
+            className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-70 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
+          />
 
           <div className="relative flex flex-col items-center text-center">
             <p className="aih-chip uppercase tracking-[0.16em]">

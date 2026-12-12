@@ -33,8 +33,11 @@ export default function EmbeddingGalaxy({ className }: { className?: string }) {
       c.words.map((word) => ({
         word,
         color: c.color,
-        p: (PINNED[word] ??
-          [c.center[0] + spread(), c.center[1] + thin(), c.center[2] + spread()]) as Vec3,
+        p: (PINNED[word] ?? [
+          c.center[0] + spread(),
+          c.center[1] + thin(),
+          c.center[2] + spread(),
+        ]) as Vec3,
         center: c.center,
       }))
     );

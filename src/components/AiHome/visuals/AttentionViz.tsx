@@ -59,7 +59,10 @@ export default function AttentionViz() {
   return (
     <div ref={ref} className="flex h-full flex-col" onMouseLeave={() => setManual(false)}>
       {/* Queries */}
-      <div className="grid" style={{ gridTemplateColumns: `repeat(${TOKENS.length}, minmax(0, 1fr))` }}>
+      <div
+        className="grid"
+        style={{ gridTemplateColumns: `repeat(${TOKENS.length}, minmax(0, 1fr))` }}
+      >
         {TOKENS.map((t, i) => (
           <button
             key={`q-${t}-${i}`}
@@ -88,7 +91,12 @@ export default function AttentionViz() {
       </div>
 
       {/* Attention lines */}
-      <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="h-[120px] w-full">
+      <svg
+        aria-hidden
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        className="h-[120px] w-full"
+      >
         <defs>
           <linearGradient id="kk-attn" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#22D3EE" />
@@ -114,7 +122,10 @@ export default function AttentionViz() {
       </svg>
 
       {/* Keys, shaded by weight */}
-      <div className="grid" style={{ gridTemplateColumns: `repeat(${TOKENS.length}, minmax(0, 1fr))` }}>
+      <div
+        className="grid"
+        style={{ gridTemplateColumns: `repeat(${TOKENS.length}, minmax(0, 1fr))` }}
+      >
         {TOKENS.map((t, k) => (
           <span
             key={`k-${t}-${k}`}

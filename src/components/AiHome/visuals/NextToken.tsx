@@ -8,10 +8,34 @@ const PROMPT = 'The best way to learn AI engineering is to';
 
 /** Candidate next tokens per step, with probabilities. */
 const STEPS: Array<Array<[string, number]>> = [
-  [[' build', 0.62], [' read', 0.14], [' watch', 0.11], [' ask', 0.08], [' panic', 0.05]],
-  [[' real', 0.48], [' things', 0.27], [' agents', 0.15], [' with', 0.07], [' vibes', 0.03]],
-  [[' projects', 0.71], [' systems', 0.16], [' apps', 0.09], [' demos', 0.03], [' bugs', 0.01]],
-  [['.', 0.66], [' live', 0.2], [' daily', 0.09], ['!', 0.04], [' forever', 0.01]],
+  [
+    [' build', 0.62],
+    [' read', 0.14],
+    [' watch', 0.11],
+    [' ask', 0.08],
+    [' panic', 0.05],
+  ],
+  [
+    [' real', 0.48],
+    [' things', 0.27],
+    [' agents', 0.15],
+    [' with', 0.07],
+    [' vibes', 0.03],
+  ],
+  [
+    [' projects', 0.71],
+    [' systems', 0.16],
+    [' apps', 0.09],
+    [' demos', 0.03],
+    [' bugs', 0.01],
+  ],
+  [
+    ['.', 0.66],
+    [' live', 0.2],
+    [' daily', 0.09],
+    ['!', 0.04],
+    [' forever', 0.01],
+  ],
 ];
 
 /** Which candidate each temperature picks at each step. High temp = "creative". */
@@ -87,7 +111,11 @@ export default function NextToken() {
             {tok}
           </motion.span>
         ))}
-        {!done && <span aria-hidden className="ml-0.5 inline-block animate-blink text-iris">▍</span>}
+        {!done && (
+          <span aria-hidden className="ml-0.5 inline-block animate-blink text-iris">
+            ▍
+          </span>
+        )}
       </p>
 
       {/* Candidate bars */}
@@ -95,8 +123,13 @@ export default function NextToken() {
         {cands.map(([tok, p], i) => {
           const chosen = picked === i;
           return (
-            <li key={`${step}-${tok}`} className="grid grid-cols-[84px_1fr_40px] items-center gap-3 font-mono text-[11.5px]">
-              <span className={cx('truncate', chosen ? 'text-paper' : 'text-paper-muted')}>“{tok.trim() || tok}”</span>
+            <li
+              key={`${step}-${tok}`}
+              className="grid grid-cols-[84px_1fr_40px] items-center gap-3 font-mono text-[11.5px]"
+            >
+              <span className={cx('truncate', chosen ? 'text-paper' : 'text-paper-muted')}>
+                “{tok.trim() || tok}”
+              </span>
               <span className="relative h-2 overflow-hidden rounded-full bg-white/[0.06]">
                 <motion.span
                   className={cx(
@@ -112,7 +145,12 @@ export default function NextToken() {
                   transition={{ duration: 0.7, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 />
               </span>
-              <span className={cx('text-right tabular-nums', chosen ? 'text-paper' : 'text-paper-faint')}>
+              <span
+                className={cx(
+                  'text-right tabular-nums',
+                  chosen ? 'text-paper' : 'text-paper-faint'
+                )}
+              >
                 {p.toFixed(2)}
               </span>
             </li>
@@ -122,7 +160,11 @@ export default function NextToken() {
 
       {/* Temperature */}
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-        <div role="group" aria-label="Sampling temperature" className="inline-flex rounded-full border border-white/10 p-1 font-mono text-[11px]">
+        <div
+          role="group"
+          aria-label="Sampling temperature"
+          className="inline-flex rounded-full border border-white/10 p-1 font-mono text-[11px]"
+        >
           {(
             [
               ['low', 'temp 0.2'],

@@ -1,7 +1,13 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from 'framer-motion';
 import { Aurora, cx, Section, SectionHeading, seeded } from '../primitives';
 import { SKILLS, SKILL_EDGES, TRACKS, type Skill, type SkillId } from '../data';
 
@@ -46,8 +52,12 @@ function SkillDetail({ skill }: { skill: Skill }) {
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.25 }}
     >
-      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">{skill.stack} · {skill.layer}</p>
-      <h3 className="mt-3 font-display text-[24px] font-semibold leading-tight tracking-[-0.03em] text-paper">{skill.label}</h3>
+      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
+        {skill.stack} · {skill.layer}
+      </p>
+      <h3 className="mt-3 font-display text-[24px] font-semibold leading-tight tracking-[-0.03em] text-paper">
+        {skill.label}
+      </h3>
       <p className="mt-4 text-[15px] leading-relaxed text-paper-muted">{skill.why}</p>
       <ul className="mt-6 flex flex-wrap gap-2">
         {skill.topics.map((t) => (
@@ -84,7 +94,7 @@ export default function SkillMap() {
       <Aurora className="top-1/3" intensity={0.45} />
       <SectionHeading
         id="skills-title"
-        index="03"
+        index="04"
         label="the skill map"
         title={
           <>
@@ -103,7 +113,10 @@ export default function SkillMap() {
           className="aih-glass relative hidden aspect-[1000/640] w-full rounded-3xl md:block"
           style={{ ['--p' as string]: reduce ? 1 : 0 }}
         >
-          <div aria-hidden className="aih-dots-bg absolute inset-0 rounded-3xl opacity-70 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+          <div
+            aria-hidden
+            className="aih-dots-bg absolute inset-0 rounded-3xl opacity-70 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
+          />
 
           {/* Embedding cloud */}
           <div aria-hidden className="absolute inset-0">
@@ -112,7 +125,11 @@ export default function SkillMap() {
                 key={d.key}
                 className={cx(
                   'absolute rounded-full transition-colors duration-300',
-                  d.skill === active ? 'bg-signal shadow-[0_0_6px_#22D3EE]' : near.has(d.skill) ? 'bg-iris/60' : 'bg-paper/[0.14]'
+                  d.skill === active
+                    ? 'bg-signal shadow-[0_0_6px_#22D3EE]'
+                    : near.has(d.skill)
+                      ? 'bg-iris/60'
+                      : 'bg-paper/[0.14]'
                 )}
                 style={{
                   width: d.r,
@@ -125,7 +142,12 @@ export default function SkillMap() {
           </div>
 
           {/* Edges */}
-          <svg aria-hidden viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+          <svg
+            aria-hidden
+            viewBox={`0 0 ${W} ${H}`}
+            preserveAspectRatio="none"
+            className="absolute inset-0 h-full w-full"
+          >
             <defs>
               <linearGradient id="kk-edge" x1="0" y1="1" x2="0" y2="0">
                 <stop offset="0%" stopColor="#8B7CFF" />
@@ -155,13 +177,22 @@ export default function SkillMap() {
           </svg>
 
           {/* Stack labels */}
-          <span aria-hidden className="pointer-events-none absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.2em] text-iris">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.2em] text-iris"
+          >
             ← system design
           </span>
-          <span aria-hidden className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.2em] text-signal">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.2em] text-signal"
+          >
             ai engineering →
           </span>
-          <span aria-hidden className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.2em] text-paper-muted">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.2em] text-paper-muted"
+          >
             ↑ where they meet
           </span>
 
@@ -187,7 +218,12 @@ export default function SkillMap() {
                 )}
                 style={{ left: `${(s.x / W) * 100}%`, top: `${(s.y / H) * 100}%` }}
               >
-                <span className={cx('font-mono text-[10px]', isActive ? 'text-signal' : 'text-paper-faint')}>
+                <span
+                  className={cx(
+                    'font-mono text-[10px]',
+                    isActive ? 'text-signal' : 'text-paper-faint'
+                  )}
+                >
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 {s.label}
@@ -215,7 +251,12 @@ export default function SkillMap() {
                         : 'border-white/10 text-paper-muted'
                   )}
                 >
-                  <span className={cx('font-mono text-[10px]', isActive ? 'text-signal' : 'text-paper-faint')}>
+                  <span
+                    className={cx(
+                      'font-mono text-[10px]',
+                      isActive ? 'text-signal' : 'text-paper-faint'
+                    )}
+                  >
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   {s.label}
@@ -226,7 +267,10 @@ export default function SkillMap() {
         </ul>
 
         {/* Detail panel */}
-        <div aria-live="polite" className="aih-glass aih-grad-border relative min-h-[320px] rounded-3xl p-6 md:p-8 lg:self-start">
+        <div
+          aria-live="polite"
+          className="aih-glass aih-grad-border relative min-h-[320px] rounded-3xl p-6 md:p-8 lg:self-start"
+        >
           <AnimatePresence mode="wait">
             <SkillDetail key={activeSkill.id} skill={activeSkill} />
           </AnimatePresence>

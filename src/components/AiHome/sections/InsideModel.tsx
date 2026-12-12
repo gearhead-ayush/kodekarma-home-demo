@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { BotLine } from '../visuals/KarmaBot';
+import { useBotTurn } from '../visuals/botChannel';
 import { Reveal, Section, SectionHeading } from '../primitives';
 import { GALAXY_LEGEND } from '../visuals/galaxyData';
 
@@ -14,23 +15,56 @@ const FloatingBot = dynamic(() => import('../visuals/FloatingBot'), { ssr: false
 /* KarmaBot explains each demo in plain language. Kept as module constants so
    the arrays are stable (KarmaBot restarts from line 1 when they change). */
 const EXPLAIN_TOKENS: BotLine[] = [
-  { tag: 'next token', text: 'Here’s my secret: I don’t plan sentences. I **guess the next word**, one at a time.' },
-  { tag: 'next token', text: 'Those bars are **my guesses**. A longer bar means I’m **more confident** that word comes next.' },
-  { tag: 'next token', text: 'I usually pick the **top guess**, add it, then guess again. That’s literally how I write.' },
-  { tag: 'next token', text: '**Temperature** is how adventurous I am. **0.2** = safe and sensible. **1.5** = chaos. Try it!' },
+  {
+    tag: 'next token',
+    text: 'Here’s my secret: I don’t plan sentences. I **guess the next word**, one at a time.',
+  },
+  {
+    tag: 'next token',
+    text: 'Those bars are **my guesses**. A longer bar means I’m **more confident** that word comes next.',
+  },
+  {
+    tag: 'next token',
+    text: 'I usually pick the **top guess**, add it, then guess again. That’s literally how I write.',
+  },
+  {
+    tag: 'next token',
+    text: '**Temperature** is how adventurous I am. **0.2** = safe and sensible. **1.5** = chaos. Try it!',
+  },
 ];
 
 const EXPLAIN_ATTENTION: BotLine[] = [
-  { tag: 'attention', text: 'To understand a word, I look at all the other words around it. That’s called **attention**.' },
-  { tag: 'attention', text: 'Each line shows how much one word looks at another. **Thicker line = it matters more.**' },
-  { tag: 'attention', text: 'Hover **“it”**: I connect it to **“agent”**. That’s how I know what “it” refers to.' },
+  {
+    tag: 'attention',
+    text: 'To understand a word, I look at all the other words around it. That’s called **attention**.',
+  },
+  {
+    tag: 'attention',
+    text: 'Each line shows how much one word looks at another. **Thicker line = it matters more.**',
+  },
+  {
+    tag: 'attention',
+    text: 'Hover **“it”**: I connect it to **“agent”**. That’s how I know what “it” refers to.',
+  },
 ];
 
 const EXPLAIN_EMBEDDINGS: BotLine[] = [
-  { tag: 'embeddings', text: 'I turn every word into a **list of numbers**, like coordinates on a map.' },
-  { tag: 'embeddings', text: 'Words with similar meanings end up **close together**: React near Vue, RAG near embeddings.' },
-  { tag: 'embeddings', text: 'This is how **AI search** works: find the points closest to your question’s meaning.' },
-  { tag: 'embeddings', text: 'And yes, **“bugs”** landed right next to **“agents”**. I’m choosing not to comment.' },
+  {
+    tag: 'embeddings',
+    text: 'I turn every word into a **list of numbers**, like coordinates on a map.',
+  },
+  {
+    tag: 'embeddings',
+    text: 'Words with similar meanings end up **close together**: React near Vue, RAG near embeddings.',
+  },
+  {
+    tag: 'embeddings',
+    text: 'This is how **AI search** works: find the points closest to your question’s meaning.',
+  },
+  {
+    tag: 'embeddings',
+    text: 'And yes, **“bugs”** landed right next to **“agents”**. I’m choosing not to comment.',
+  },
 ];
 
 const EXPLAIN_TOP_ROW: BotLine[] = [...EXPLAIN_TOKENS, ...EXPLAIN_ATTENTION];
@@ -58,11 +92,15 @@ function Card({
   children: ReactNode;
 }) {
   return (
-    <div className={`aih-glass aih-glass-hover flex flex-col rounded-3xl p-5 md:p-6 ${className ?? ''}`}>
+    <div
+      className={`aih-glass aih-glass-hover flex flex-col rounded-3xl p-5 md:p-6 ${className ?? ''}`}
+    >
       <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-signal">
         {n} · {label}
       </p>
-      <h3 className="mt-2 font-display text-[20px] font-semibold tracking-[-0.03em] text-paper">{title}</h3>
+      <h3 className="mt-2 font-display text-[20px] font-semibold tracking-[-0.03em] text-paper">
+        {title}
+      </h3>
       <p className="mt-1 text-[14px] leading-relaxed text-paper-muted">{caption}</p>
       <div className="mt-5 flex-1">{children}</div>
     </div>
@@ -76,6 +114,9 @@ export default function InsideModel() {
   const [hovered, setHovered] = useState<Topic | null>(null);
   // Which demo block fills more of the screen right now (null = neither is really visible)
   const [onScreen, setOnScreen] = useState<'top' | 'galaxy' | null>(null);
+  const [maxShare, setMaxShare] = useState(0);
+  // Share the floating guide with other sections: only the one filling the screen gets it
+  const botTurn = useBotTurn('inside', maxShare, 0.3);
 
   useEffect(() => {
     let raf = 0;
@@ -90,6 +131,7 @@ export default function InsideModel() {
       const galaxy = share(galaxyRef.current);
       const best = Math.max(top, galaxy);
       setOnScreen(best < 0.3 ? null : top >= galaxy ? 'top' : 'galaxy');
+      setMaxShare(Math.round(Math.min(1, top + galaxy) * 20) / 20);
     };
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -119,7 +161,7 @@ export default function InsideModel() {
   return (
     <Section id="inside" labelledBy="inside-title" className="isolate overflow-hidden">
       <FloatingBot
-        active={!!lines}
+        active={!!lines && (botTurn || !!hovered)}
         id="inside-karmabot"
         lines={lines ?? EXPLAIN_TOP_ROW}
         interval={6000}
@@ -128,7 +170,7 @@ export default function InsideModel() {
 
       <SectionHeading
         id="inside-title"
-        index="02"
+        index="03"
         label="inside the model"
         title={
           <>

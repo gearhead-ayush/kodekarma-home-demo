@@ -66,7 +66,11 @@ export default function Shift() {
       <div className="mt-12 md:mt-14">
         {/* Controls */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <div role="group" aria-label="Compare the engineer before and after AI" className="aih-glass inline-flex rounded-full p-1 font-mono text-[12px]">
+          <div
+            role="group"
+            aria-label="Compare the engineer before and after AI"
+            className="aih-glass inline-flex rounded-full p-1 font-mono text-[12px]"
+          >
             {[
               { label: 'before', target: 0, active: !showingAfter },
               { label: 'the AI era', target: 100, active: showingAfter },
@@ -93,9 +97,15 @@ export default function Shift() {
         </div>
 
         {/* Rows */}
-        <div ref={ref} className="aih-glass relative rounded-3xl px-5 [--lab:0px] md:px-10 md:[--lab:220px]">
+        <div
+          ref={ref}
+          className="aih-glass relative rounded-3xl px-5 [--lab:0px] md:px-10 md:[--lab:220px]"
+        >
           {!reduce && (
-            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-10 right-10 z-10 hidden md:block">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-10 right-10 z-10 hidden md:block"
+            >
               <motion.div
                 className="absolute inset-y-6 w-px bg-gradient-to-b from-iris via-signal to-iris shadow-[0_0_16px_2px_rgba(34,211,238,0.5)]"
                 style={{ left: dividerLeft }}
@@ -108,7 +118,10 @@ export default function Shift() {
 
           <ul className="divide-y divide-white/[0.06]">
             {SHIFT_ROWS.map((row) => (
-              <li key={row.label} className="grid gap-3 py-6 md:grid-cols-[220px_1fr] md:gap-0 md:py-7">
+              <li
+                key={row.label}
+                className="grid gap-3 py-6 md:grid-cols-[220px_1fr] md:gap-0 md:py-7"
+              >
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-iris md:pt-2.5">
                   {row.label}
                 </p>
@@ -152,8 +165,15 @@ export default function Shift() {
               }}
               className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-ew-resize opacity-0"
             />
-            <div aria-hidden className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/10" />
-            <motion.div aria-hidden className="absolute top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-iris to-signal" style={{ width: handleLeft }} />
+            <div
+              aria-hidden
+              className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/10"
+            />
+            <motion.div
+              aria-hidden
+              className="absolute top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-iris to-signal"
+              style={{ width: handleLeft }}
+            />
             <motion.div
               aria-hidden
               className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal shadow-[0_0_12px_#22D3EE] peer-focus-visible:ring-2 peer-focus-visible:ring-signal peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-ink"

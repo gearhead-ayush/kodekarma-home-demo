@@ -34,7 +34,8 @@ export const SHIFT_ROWS = [
   {
     label: 'how you write code',
     before: 'Typing every line by hand. Stack Overflow open in tab #47.',
-    after: 'Orchestrating agents that write, test and refactor, then reviewing them like a slightly suspicious tech lead.',
+    after:
+      'Orchestrating agents that write, test and refactor, then reviewing them like a slightly suspicious tech lead.',
   },
   {
     label: 'how you think about scale',
@@ -44,12 +45,14 @@ export const SHIFT_ROWS = [
   {
     label: 'what you build',
     before: 'CRUD app #3. With a dark-mode toggle this time.',
-    after: 'RAG pipelines and agents on a backbone that survives real traffic. Software that reasons. (Mostly.)',
+    after:
+      'RAG pipelines and agents on a backbone that survives real traffic. Software that reasons. (Mostly.)',
   },
   {
     label: 'what makes you senior',
     before: 'Knowing a framework’s API by heart.',
-    after: 'Designing systems for 10M users, and knowing when the model inside them is confidently wrong.',
+    after:
+      'Designing systems for 10M users, and knowing when the model inside them is confidently wrong.',
   },
 ];
 
@@ -96,7 +99,13 @@ export const SKILLS: Skill[] = [
     stack: 'system design',
     layer: 'foundation',
     why: 'Every large system is built from the same few ideas: spread the load, keep copies, fail gracefully. Learn them once, use them for your whole career.',
-    topics: ['horizontal vs vertical scaling', 'load balancing', 'latency vs throughput', 'CAP & consistency', 'back-of-envelope estimates'],
+    topics: [
+      'horizontal vs vertical scaling',
+      'load balancing',
+      'latency vs throughput',
+      'CAP & consistency',
+      'back-of-envelope estimates',
+    ],
   },
   {
     id: 'caching',
@@ -106,7 +115,13 @@ export const SKILLS: Skill[] = [
     stack: 'system design',
     layer: 'core',
     why: 'The fastest request is the one you never make. Caching is how systems stay fast and cheap, and invalidation is how they stay correct.',
-    topics: ['cache-aside & write-through', 'eviction (LRU / LFU)', 'Redis', 'CDNs & edge', 'cache invalidation (the hard part)'],
+    topics: [
+      'cache-aside & write-through',
+      'eviction (LRU / LFU)',
+      'Redis',
+      'CDNs & edge',
+      'cache invalidation (the hard part)',
+    ],
   },
   {
     id: 'data',
@@ -116,7 +131,13 @@ export const SKILLS: Skill[] = [
     stack: 'system design',
     layer: 'core',
     why: 'Data outlives code. How you store, index, replicate and split it decides how far your system can grow before it falls over.',
-    topics: ['SQL vs NoSQL', 'indexing', 'replication', 'sharding & partitioning', 'consistency trade-offs'],
+    topics: [
+      'SQL vs NoSQL',
+      'indexing',
+      'replication',
+      'sharding & partitioning',
+      'consistency trade-offs',
+    ],
   },
   {
     id: 'queues',
@@ -126,7 +147,13 @@ export const SKILLS: Skill[] = [
     stack: 'system design',
     layer: 'systems',
     why: 'When traffic spikes, queues are the shock absorbers. They decouple services and let slow work, like LLM calls, happen safely in the background.',
-    topics: ['Kafka & message queues', 'pub-sub & fan-out', 'retries & idempotency', 'back-pressure', 'event-driven design'],
+    topics: [
+      'Kafka & message queues',
+      'pub-sub & fan-out',
+      'retries & idempotency',
+      'back-pressure',
+      'event-driven design',
+    ],
   },
   {
     id: 'apis',
@@ -136,7 +163,13 @@ export const SKILLS: Skill[] = [
     stack: 'system design',
     layer: 'systems',
     why: 'Every service, and every AI agent tool, is an API. Design them well, protect them with limits, and your system survives its own success.',
-    topics: ['REST vs gRPC vs WebSockets', 'rate limiting & quotas', 'pagination', 'idempotency keys', 'auth at the edge'],
+    topics: [
+      'REST vs gRPC vs WebSockets',
+      'rate limiting & quotas',
+      'pagination',
+      'idempotency keys',
+      'auth at the edge',
+    ],
   },
 
   // ── AI stack (right) ──
@@ -148,7 +181,13 @@ export const SKILLS: Skill[] = [
     stack: 'ai engineering',
     layer: 'foundation',
     why: 'Everything AI sits on this. If you can’t reason about tokens and context, you can’t debug, budget or design anything built on a model. You’ll just be vibing.',
-    topics: ['tokens & tokenizers', 'context windows', 'embeddings', 'sampling & temperature', 'model trade-offs'],
+    topics: [
+      'tokens & tokenizers',
+      'context windows',
+      'embeddings',
+      'sampling & temperature',
+      'model trade-offs',
+    ],
   },
   {
     id: 'prompting',
@@ -158,7 +197,13 @@ export const SKILLS: Skill[] = [
     stack: 'ai engineering',
     layer: 'core',
     why: 'The model only knows what you put in front of it. Deciding what goes in the context window, and in what shape, is most of the job.',
-    topics: ['system prompts', 'structured output', 'few-shot design', 'context budgeting', 'prompt injection'],
+    topics: [
+      'system prompts',
+      'structured output',
+      'few-shot design',
+      'context budgeting',
+      'prompt injection',
+    ],
   },
   {
     id: 'coding',
@@ -168,7 +213,13 @@ export const SKILLS: Skill[] = [
     stack: 'ai engineering',
     layer: 'core',
     why: 'Your day job changes first. Delegate to coding agents, review their diffs like you mean it, and ship faster without shipping worse.',
-    topics: ['agentic IDE workflows', 'spec → plan → diff', 'reviewing AI code', 'test-first prompting', 'when not to use AI'],
+    topics: [
+      'agentic IDE workflows',
+      'spec → plan → diff',
+      'reviewing AI code',
+      'test-first prompting',
+      'when not to use AI',
+    ],
   },
   {
     id: 'rag',
@@ -178,7 +229,13 @@ export const SKILLS: Skill[] = [
     stack: 'ai engineering',
     layer: 'systems',
     why: 'Models don’t know your data. Retrieval grounds them in it. And a vector database is still a database, so everything from the left stack applies.',
-    topics: ['chunking strategies', 'vector indexes', 'hybrid search', 'reranking', 'citations & grounding'],
+    topics: [
+      'chunking strategies',
+      'vector indexes',
+      'hybrid search',
+      'reranking',
+      'citations & grounding',
+    ],
   },
   {
     id: 'agents',
@@ -188,7 +245,13 @@ export const SKILLS: Skill[] = [
     stack: 'ai engineering',
     layer: 'systems',
     why: 'Agents turn a model into software that acts. Every tool an agent calls is an API, so the same rules about limits, retries and failure apply.',
-    topics: ['function calling', 'MCP servers', 'planning loops', 'multi-agent systems', 'sandboxing & permissions'],
+    topics: [
+      'function calling',
+      'MCP servers',
+      'planning loops',
+      'multi-agent systems',
+      'sandboxing & permissions',
+    ],
   },
 
   // ── Where they meet (top) ──
@@ -200,7 +263,13 @@ export const SKILLS: Skill[] = [
     stack: 'where they meet',
     layer: 'architecture',
     why: 'Where the two stacks meet. Designing ChatGPT, Copilot or AI search means load balancers and caches and also tokens, GPUs and guardrails, at 10M users.',
-    topics: ['streaming at scale', 'semantic caching', 'rate limiting LLM APIs', 'GPU serving & batching', 'cost per request'],
+    topics: [
+      'streaming at scale',
+      'semantic caching',
+      'rate limiting LLM APIs',
+      'GPU serving & batching',
+      'cost per request',
+    ],
   },
   {
     id: 'evals',
@@ -210,7 +279,13 @@ export const SKILLS: Skill[] = [
     stack: 'where they meet',
     layer: 'architecture',
     why: 'Non-deterministic systems need a new kind of testing and monitoring. Evals are the unit tests of AI engineering, and most teams still skip them.',
-    topics: ['golden datasets', 'LLM-as-judge', 'tracing & spans', 'regression gates in CI', 'drift & cost monitoring'],
+    topics: [
+      'golden datasets',
+      'LLM-as-judge',
+      'tracing & spans',
+      'regression gates in CI',
+      'drift & cost monitoring',
+    ],
   },
   {
     id: 'ship',
@@ -220,7 +295,13 @@ export const SKILLS: Skill[] = [
     stack: 'where they meet',
     layer: 'outcome',
     why: 'The point of all of it: an AI product that real people use, at real scale, without falling over or bankrupting you.',
-    topics: ['scoping AI features', 'UX for streaming & errors', 'human-in-the-loop', 'capacity planning', 'launch checklists'],
+    topics: [
+      'scoping AI features',
+      'UX for streaming & errors',
+      'human-in-the-loop',
+      'capacity planning',
+      'launch checklists',
+    ],
   },
 ];
 
@@ -274,7 +355,8 @@ export const TRACKS: Track[] = [
     levelLabel: 'Beginner → Intermediate',
     duration: '6 weeks',
     modules: 20,
-    build: 'Design docs for a URL shortener, a chat app and a news feed, reviewed live by practitioners.',
+    build:
+      'Design docs for a URL shortener, a chat app and a news feed, reviewed live by practitioners.',
     skills: ['sdbasics', 'caching', 'data', 'queues', 'apis'],
     href: LINKS.courses,
   },
@@ -286,7 +368,8 @@ export const TRACKS: Track[] = [
     levelLabel: 'All levels',
     duration: '2 weeks',
     modules: 8,
-    build: 'A full feature shipped end-to-end with a coding agent: spec, plan, diff, tests, review.',
+    build:
+      'A full feature shipped end-to-end with a coding agent: spec, plan, diff, tests, review.',
     skills: ['coding', 'fundamentals'],
     href: LINKS.courses,
   },
@@ -298,7 +381,8 @@ export const TRACKS: Track[] = [
     levelLabel: 'Beginner → Intermediate',
     duration: '5 weeks',
     modules: 18,
-    build: 'A streaming chat app with retrieval over your own docs, structured outputs and a cost dashboard.',
+    build:
+      'A streaming chat app with retrieval over your own docs, structured outputs and a cost dashboard.',
     skills: ['fundamentals', 'prompting', 'rag'],
     href: LINKS.courses,
   },
@@ -310,22 +394,52 @@ export const TRACKS: Track[] = [
     levelLabel: 'Intermediate',
     duration: '5 weeks',
     modules: 16,
-    build: 'A research agent with MCP tools, memory, guardrails and a trace viewer to debug every step.',
+    build:
+      'A research agent with MCP tools, memory, guardrails and a trace viewer to debug every step.',
     skills: ['agents', 'evals', 'apis'],
     href: LINKS.courses,
   },
   {
     id: 'ai-system-design',
     title: 'AI System Design',
-    promise: 'The capstone, where both halves meet: design ChatGPT, Copilot and AI search at scale.',
+    promise:
+      'The capstone, where both halves meet: design ChatGPT, Copilot and AI search at scale.',
     level: 3,
     levelLabel: 'Advanced',
     duration: '6 weeks',
     modules: 20,
-    build: 'Production-grade design docs for an AI assistant, a coding copilot and an AI search engine.',
+    build:
+      'Production-grade design docs for an AI assistant, a coding copilot and an AI search engine.',
     skills: ['sysdesign', 'evals', 'ship', 'caching', 'queues'],
     href: LINKS.courses,
   },
+];
+
+/* ---------------- What you'll design ---------------- */
+
+export interface DesignProblem {
+  title: string;
+  pitch: string;
+  concepts: string[];
+  level: 1 | 2 | 3;
+}
+
+/** Classic system design problems covered in the tracks. ("-style" = inspired by, not affiliated.) */
+export const CLASSIC_PROBLEMS: DesignProblem[] = [
+  { title: 'URL shortener', pitch: 'Billions of links, millisecond redirects.', concepts: ['base62 IDs', 'key-value store', 'caching'], level: 1 },
+  { title: 'Distributed rate limiter', pitch: 'Protect every API, fairly, across many servers.', concepts: ['token bucket', 'Redis', 'sliding window'], level: 1 },
+  { title: 'WhatsApp-style chat', pitch: 'Real-time delivery, online presence, two billion people.', concepts: ['WebSockets', 'fan-out', 'presence'], level: 2 },
+  { title: 'Instagram-style feed', pitch: 'A personalised feed that loads instantly.', concepts: ['fan-out on write', 'ranking', 'CDN'], level: 2 },
+  { title: 'Uber-style dispatch', pitch: 'Match riders and drivers in real time.', concepts: ['geo-indexing', 'event streams', 'consistency'], level: 3 },
+  { title: 'YouTube-style streaming', pitch: 'Video for millions, without the buffering wheel.', concepts: ['transcoding', 'CDN', 'adaptive bitrate'], level: 3 },
+];
+
+/** AI-era system design problems: the same fundamentals, plus a model in the loop. */
+export const AI_PROBLEMS: DesignProblem[] = [
+  { title: 'ChatGPT-style assistant', pitch: 'Streaming answers for 10M daily users.', concepts: ['token streaming', 'KV cache', 'GPU batching'], level: 3 },
+  { title: 'AI code copilot', pitch: 'Suggestions in under 300 ms, on every keystroke.', concepts: ['latency budgets', 'context retrieval', 'speculative decoding'], level: 3 },
+  { title: 'AI search engine', pitch: 'Answers with citations from the live web.', concepts: ['hybrid search', 'reranking', 'semantic cache'], level: 3 },
+  { title: 'RAG over 10M documents', pitch: 'Grounded answers from your company’s own data.', concepts: ['chunking', 'vector DB', 'evals'], level: 2 },
 ];
 
 /* ---------------- 05 · Live sessions ---------------- */
@@ -366,9 +480,18 @@ export const LIVE_SESSIONS = [
 ];
 
 export const LIVE_PERKS = [
-  { title: 'Build along, live', text: 'Code with the host in real time. No pre-recorded “and then magic happens” edits.' },
-  { title: 'Real-time Q&A', text: 'Open Q&A with practitioners. “Why is my agent looping?” is a perfectly valid question.' },
-  { title: 'Keep the receipts', text: 'Code, notes and resources from every session. [PLACEHOLDER: confirm recordings policy]' },
+  {
+    title: 'Build along, live',
+    text: 'Code with the host in real time. No pre-recorded “and then magic happens” edits.',
+  },
+  {
+    title: 'Real-time Q&A',
+    text: 'Open Q&A with practitioners. “Why is my agent looping?” is a perfectly valid question.',
+  },
+  {
+    title: 'Keep the receipts',
+    text: 'Code, notes and resources from every session. [PLACEHOLDER: confirm recordings policy]',
+  },
 ];
 
 /* ---------------- 05 · Proof ---------------- */

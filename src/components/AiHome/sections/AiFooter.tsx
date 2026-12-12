@@ -58,7 +58,15 @@ function BotMark() {
           <stop offset="100%" stopColor="#2B6CF6" />
         </linearGradient>
       </defs>
-      <line x1="56" y1="22" x2="56" y2="10" stroke="#A497FF" strokeWidth="5" strokeLinecap="round" />
+      <line
+        x1="56"
+        y1="22"
+        x2="56"
+        y2="10"
+        stroke="#A497FF"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
       <circle cx="56" cy="9" r="7" fill="#22D3EE" />
       <rect x="14" y="22" width="84" height="68" rx="24" fill="url(#ft-head)" />
       <rect x="24" y="36" width="64" height="38" rx="16" fill="#0A0C1A" />
@@ -72,7 +80,10 @@ export default function AiFooter() {
   return (
     <footer className="relative isolate overflow-hidden px-4 pt-20 sm:px-6 lg:px-8">
       {/* Glowing top edge */}
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-iris/70 to-transparent" />
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-iris/70 to-transparent"
+      />
       <div
         aria-hidden
         className="absolute left-1/2 top-0 -z-10 h-56 w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(109,91,255,0.35),rgba(34,211,238,0.12)_60%,transparent)] blur-2xl"
@@ -89,8 +100,8 @@ export default function AiFooter() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-paper-muted">
-              Where engineers learn system design and AI engineering, together. No robots
-              were harmed in the making of these courses.
+              Where engineers learn system design and AI engineering, together. No robots were
+              harmed in the making of these courses.
             </p>
 
             <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-signal/20 bg-signal/[0.06] px-3 py-1 font-mono text-[11px] text-paper-muted">
@@ -155,13 +166,19 @@ export default function AiFooter() {
         {/* Bottom bar */}
         <div className="mt-16 flex flex-col gap-4 border-t border-white/[0.06] pt-6 font-mono text-[11px] text-paper-faint sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} KodeKarma. All rights reserved.</span>
-          <span className="hidden md:inline">made by humans · reviewed by agents · shipped by both</span>
+          <span className="hidden md:inline">
+            made by humans · reviewed by agents · shipped by both
+          </span>
           <a
             href="#main"
             className="aih-focus group inline-flex items-center gap-2 self-start rounded-full border border-white/10 px-3 py-1.5 text-paper-muted transition-colors hover:border-iris/50 hover:text-paper sm:self-auto"
           >
             back to top
-            <IconArrowUp aria-hidden size={13} className="transition-transform group-hover:-translate-y-0.5" />
+            <IconArrowUp
+              aria-hidden
+              size={13}
+              className="transition-transform group-hover:-translate-y-0.5"
+            />
           </a>
         </div>
       </div>

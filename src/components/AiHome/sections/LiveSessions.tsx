@@ -1,7 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, Aurora, PlaceholderTag, Reveal, Section, SectionHeading, StatusDot } from '../primitives';
+import {
+  ArrowRight,
+  Aurora,
+  PlaceholderTag,
+  Reveal,
+  Section,
+  SectionHeading,
+  StatusDot,
+} from '../primitives';
 import { LINKS, LIVE_PERKS, LIVE_SESSIONS } from '../data';
 
 /** Upcoming live sessions. Schedule data is PLACEHOLDER (see data.ts). */
@@ -12,7 +20,7 @@ export default function LiveSessions() {
 
       <SectionHeading
         id="live-title"
-        index="05"
+        index="07"
         label="live sessions"
         title={
           <>
@@ -29,7 +37,9 @@ export default function LiveSessions() {
         {LIVE_PERKS.map((p, i) => (
           <Reveal key={p.title} delay={0.06 * i}>
             <div className="aih-glass h-full rounded-3xl p-6">
-              <span className="font-mono text-[11px] text-iris">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-mono text-[11px] text-iris">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <h3 className="mt-3 font-display text-[19px] font-semibold tracking-[-0.03em] text-paper">
                 {p.title}
               </h3>
@@ -57,7 +67,9 @@ export default function LiveSessions() {
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span className="aih-chip border-signal/30 bg-signal/10 text-signal">{s.format}</span>
+                    <span className="aih-chip border-signal/30 bg-signal/10 text-signal">
+                      {s.format}
+                    </span>
                     <span className="text-paper-muted">{s.duration}</span>
                     <span className="text-paper-faint">·</span>
                     <span className="text-paper-muted">with {s.host}</span>

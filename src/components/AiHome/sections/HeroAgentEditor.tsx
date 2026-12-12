@@ -126,7 +126,9 @@ export default function HeroAgentEditor() {
           <span className="rounded-md bg-iris/15 px-2 py-0.5 font-mono text-[11px] text-paper">
             limiter.ts
           </span>
-          <span className="hidden font-mono text-[11px] text-paper-faint sm:inline">limiter.test.ts</span>
+          <span className="hidden font-mono text-[11px] text-paper-faint sm:inline">
+            limiter.test.ts
+          </span>
         </div>
         <span className="flex items-center gap-2 font-mono text-[11px] text-paper-muted">
           <StatusDot tone={phase.tone} live={t < T.done} />
@@ -161,7 +163,10 @@ export default function HeroAgentEditor() {
               <span>
                 {highlightLine(line.text)}
                 {typing && i === lines.length - 1 && (
-                  <span aria-hidden className="ml-px inline-block h-[14px] w-[7px] translate-y-[2px] animate-blink bg-signal" />
+                  <span
+                    aria-hidden
+                    className="ml-px inline-block h-[14px] w-[7px] translate-y-[2px] animate-blink bg-signal"
+                  />
                 )}
               </span>
             </motion.div>
@@ -178,7 +183,9 @@ export default function HeroAgentEditor() {
       {/* Trace + terminal */}
       <div className="grid border-t border-ink-600 sm:grid-cols-[1.1fr_1fr]">
         <div className="hidden h-[138px] overflow-hidden border-r border-ink-600 px-4 py-2.5 sm:block">
-          <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper-faint">agent trace</p>
+          <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper-faint">
+            agent trace
+          </p>
           <ul className="space-y-0.5 font-mono text-[11px] leading-[17px]">
             {trace.slice(-5).map((e) => (
               <motion.li
@@ -191,7 +198,11 @@ export default function HeroAgentEditor() {
                 <span
                   className={cx(
                     'w-11 shrink-0',
-                    e.tag === 'debug' ? 'text-alert' : e.tag === 'done' ? 'text-signal' : 'text-paper'
+                    e.tag === 'debug'
+                      ? 'text-alert'
+                      : e.tag === 'done'
+                        ? 'text-signal'
+                        : 'text-paper'
                   )}
                 >
                   {e.tag}
@@ -203,7 +214,9 @@ export default function HeroAgentEditor() {
         </div>
 
         <div className="h-[138px] overflow-hidden px-4 py-2.5 font-mono text-[11px] leading-[16px]">
-          <p className="mb-1.5 text-[10px] uppercase tracking-[0.16em] text-paper-faint">terminal</p>
+          <p className="mb-1.5 text-[10px] uppercase tracking-[0.16em] text-paper-faint">
+            terminal
+          </p>
           {runStarted ? (
             <div key={secondRun ? 'run2' : 'run1'}>
               <p className="text-paper">
@@ -214,9 +227,14 @@ export default function HeroAgentEditor() {
                 return (
                   <div key={name}>
                     <p className={cx('truncate', fail ? 'text-alert' : 'text-paper-muted')}>
-                      <span className={fail ? 'text-alert' : 'text-signal'}>{fail ? '✗' : '✓'}</span> {name}
+                      <span className={fail ? 'text-alert' : 'text-signal'}>
+                        {fail ? '✗' : '✓'}
+                      </span>{' '}
+                      {name}
                     </p>
-                    {fail && <p className="truncate pl-3 text-alert/80">expected 429, received 200</p>}
+                    {fail && (
+                      <p className="truncate pl-3 text-alert/80">expected 429, received 200</p>
+                    )}
                   </div>
                 );
               })}

@@ -63,7 +63,7 @@ export default function Proof() {
     <Section id="proof" labelledBy="proof-title">
       <SectionHeading
         id="proof-title"
-        index="06"
+        index="08"
         label="proof & community"
         title={
           <>
@@ -143,7 +143,8 @@ export default function Proof() {
                   <ArrowRight className="-rotate-45 text-paper-faint transition-colors group-hover:text-signal" />
                 </span>
                 <span className="mt-6 font-mono text-[11px] text-paper-muted">
-                  <span className="aih-grad-text text-[15px] font-semibold">{s.members}</span> followers
+                  <span className="aih-grad-text text-[15px] font-semibold">{s.members}</span>{' '}
+                  followers
                 </span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>

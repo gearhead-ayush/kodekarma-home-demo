@@ -1,7 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'framer-motion';
 import { cx } from '../primitives';
 
 const LINES = [
@@ -148,7 +154,13 @@ export default function KarmaBot({
           animate={reduce ? undefined : { y: [0, -5, 0] }}
           transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <svg width={size} height={size} viewBox="0 0 112 112" fill="none" className="overflow-visible">
+          <svg
+            width={size}
+            height={size}
+            viewBox="0 0 112 112"
+            fill="none"
+            className="overflow-visible"
+          >
             <defs>
               <linearGradient id="kb-head" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#A497FF" />
@@ -166,8 +178,23 @@ export default function KarmaBot({
             </defs>
 
             {/* Antenna */}
-            <line x1="56" y1="22" x2="56" y2="8" stroke="#A497FF" strokeWidth="3" strokeLinecap="round" />
-            <circle cx="56" cy="7" r="11" fill="url(#kb-glow)" className="animate-pulse-dot" style={{ transformOrigin: '56px 7px' }} />
+            <line
+              x1="56"
+              y1="22"
+              x2="56"
+              y2="8"
+              stroke="#A497FF"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <circle
+              cx="56"
+              cy="7"
+              r="11"
+              fill="url(#kb-glow)"
+              className="animate-pulse-dot"
+              style={{ transformOrigin: '56px 7px' }}
+            />
             <circle cx="56" cy="7" r="4.5" fill="#22D3EE" />
 
             {/* Ears */}
@@ -176,23 +203,66 @@ export default function KarmaBot({
 
             {/* Head */}
             <rect x="14" y="22" width="84" height="68" rx="24" fill="url(#kb-head)" />
-            <rect x="14" y="22" width="84" height="68" rx="24" stroke="white" strokeOpacity="0.25" />
+            <rect
+              x="14"
+              y="22"
+              width="84"
+              height="68"
+              rx="24"
+              stroke="white"
+              strokeOpacity="0.25"
+            />
             {/* Visor */}
             <rect x="24" y="36" width="64" height="38" rx="16" fill="url(#kb-visor)" />
-            <rect x="24" y="36" width="64" height="38" rx="16" stroke="#22D3EE" strokeOpacity="0.35" />
+            <rect
+              x="24"
+              y="36"
+              width="64"
+              height="38"
+              rx="16"
+              stroke="#22D3EE"
+              strokeOpacity="0.35"
+            />
 
             {/* Eyes (follow cursor + blink) */}
             <motion.g style={{ x: sx, y: sy }}>
-              <g className={reduce ? undefined : 'animate-eye-blink'} style={{ transformOrigin: '56px 55px' }}>
+              <g
+                className={reduce ? undefined : 'animate-eye-blink'}
+                style={{ transformOrigin: '56px 55px' }}
+              >
                 <rect x="38" y="47" width="10" height="16" rx="5" fill="#22D3EE" />
                 <rect x="64" y="47" width="10" height="16" rx="5" fill="#22D3EE" />
-                <rect x="38" y="47" width="10" height="16" rx="5" fill="#22D3EE" filter="blur(4px)" opacity="0.8" />
-                <rect x="64" y="47" width="10" height="16" rx="5" fill="#22D3EE" filter="blur(4px)" opacity="0.8" />
+                <rect
+                  x="38"
+                  y="47"
+                  width="10"
+                  height="16"
+                  rx="5"
+                  fill="#22D3EE"
+                  filter="blur(4px)"
+                  opacity="0.8"
+                />
+                <rect
+                  x="64"
+                  y="47"
+                  width="10"
+                  height="16"
+                  rx="5"
+                  fill="#22D3EE"
+                  filter="blur(4px)"
+                  opacity="0.8"
+                />
               </g>
             </motion.g>
 
             {/* Smile */}
-            <path d="M48 80 Q56 85 64 80" stroke="#E9E6FF" strokeOpacity="0.7" strokeWidth="2.5" strokeLinecap="round" />
+            <path
+              d="M48 80 Q56 85 64 80"
+              stroke="#E9E6FF"
+              strokeOpacity="0.7"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
 
             {/* Little hands gripping the editor edge */}
             <rect x="22" y="94" width="20" height="14" rx="7" fill="#6D5BFF" />

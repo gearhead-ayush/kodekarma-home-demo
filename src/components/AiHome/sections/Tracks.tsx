@@ -15,7 +15,9 @@ function Difficulty({ level, label }: { level: Track['level']; label: string }) 
             key={n}
             className={cx(
               'w-[4px] rounded-full',
-              n <= level ? 'bg-gradient-to-t from-iris to-signal shadow-[0_0_6px_rgba(34,211,238,0.6)]' : 'bg-white/10'
+              n <= level
+                ? 'bg-gradient-to-t from-iris to-signal shadow-[0_0_6px_rgba(34,211,238,0.6)]'
+                : 'bg-white/10'
             )}
             style={{ height: 4 + n * 3 }}
           />
@@ -35,7 +37,7 @@ export default function Tracks() {
     <Section id="roadmap" labelledBy="tracks-title">
       <SectionHeading
         id="tracks-title"
-        index="04"
+        index="06"
         label="the kodekarma path"
         title={
           <>
@@ -81,11 +83,15 @@ export default function Tracks() {
                     <h3 className="font-display text-[22px] font-semibold leading-tight tracking-[-0.03em] text-paper md:text-[26px]">
                       {track.title}
                     </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-paper-muted">{track.promise}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-paper-muted">
+                      {track.promise}
+                    </p>
                   </div>
 
                   <div className="rounded-2xl border border-white/[0.06] bg-ink-950/50 p-4">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-iris">you&apos;ll build</p>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-iris">
+                      you&apos;ll build
+                    </p>
                     <p className="mt-2 text-[15px] leading-relaxed text-paper">{track.build}</p>
                   </div>
 

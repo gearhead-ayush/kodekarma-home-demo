@@ -12,13 +12,16 @@ export default function Faq() {
     <Section id="faq" labelledBy="faq-title">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
-          <Eyebrow index="08">faq</Eyebrow>
-          <h2 id="faq-title" className="mt-5 font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.04em] text-paper md:text-[44px]">
+          <Eyebrow index="10">faq</Eyebrow>
+          <h2
+            id="faq-title"
+            className="mt-5 font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.04em] text-paper md:text-[44px]"
+          >
             Fair <span className="aih-grad-text">questions.</span>
           </h2>
           <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-paper-muted">
-            Still unsure? Ask in the community. Real engineers answer, not a sales bot
-            pretending to be one.
+            Still unsure? Ask in the community. Real engineers answer, not a sales bot pretending to
+            be one.
           </p>
         </Reveal>
 
@@ -39,7 +42,9 @@ export default function Faq() {
                       onClick={() => setOpen(isOpen ? null : i)}
                       className="aih-focus flex w-full items-start font-sans justify-between gap-6 py-5 text-left"
                     >
-                      <span className="text-[16px] leading-snug text-paper md:text-[17px]">{f.q}</span>
+                      <span className="text-[16px] leading-snug text-paper md:text-[17px]">
+                        {f.q}
+                      </span>
                       <span
                         aria-hidden
                         className={cx(
@@ -63,7 +68,9 @@ export default function Faq() {
                         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-paper-muted">{f.a}</p>
+                        <p className="max-w-2xl pb-6 text-[15px] leading-relaxed text-paper-muted">
+                          {f.a}
+                        </p>
                       </motion.div>
                     )}
                   </AnimatePresence>

@@ -63,7 +63,10 @@ export function Section({
 export function Eyebrow({ index, children }: { index?: string; children: ReactNode }) {
   return (
     <p className="aih-chip uppercase tracking-[0.16em]">
-      <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-gradient-to-r from-iris to-signal shadow-[0_0_10px_#8B7CFF]" />
+      <span
+        aria-hidden
+        className="inline-block h-1.5 w-1.5 rounded-full bg-gradient-to-r from-iris to-signal shadow-[0_0_10px_#8B7CFF]"
+      />
       {index && <span className="text-paper">{index}</span>}
       {index && (
         <span aria-hidden className="text-paper-faint">
@@ -111,9 +114,7 @@ export function SectionHeading({
         {title}
       </h2>
       {intro && (
-        <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-paper-muted">
-          {intro}
-        </p>
+        <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-paper-muted">{intro}</p>
       )}
     </Reveal>
   );
@@ -143,7 +144,13 @@ export function ArrowRight({ className }: { className?: string }) {
   );
 }
 
-export function StatusDot({ tone = 'signal', live = false }: { tone?: 'signal' | 'alert' | 'idle'; live?: boolean }) {
+export function StatusDot({
+  tone = 'signal',
+  live = false,
+}: {
+  tone?: 'signal' | 'alert' | 'idle';
+  live?: boolean;
+}) {
   const color = {
     signal: 'bg-signal shadow-[0_0_8px_#22D3EE]',
     alert: 'bg-alert shadow-[0_0_8px_#FF6B8B]',

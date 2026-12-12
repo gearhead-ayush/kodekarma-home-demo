@@ -43,7 +43,12 @@ function Row({ items, reverse }: { items: ReadonlyArray<Token>; reverse?: boolea
   const loop = [...items, ...items];
   return (
     <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-      <div className={cx('flex w-max animate-marquee [animation-duration:45s]', reverse && '[animation-direction:reverse]')}>
+      <div
+        className={cx(
+          'flex w-max animate-marquee [animation-duration:45s]',
+          reverse && '[animation-direction:reverse]'
+        )}
+      >
         {loop.map(([tok, p], i) => (
           // eslint-disable-next-line react/no-array-index-key
           <span key={`${tok}-${i}`} className="pr-3">

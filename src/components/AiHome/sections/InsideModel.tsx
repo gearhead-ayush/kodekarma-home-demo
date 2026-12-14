@@ -179,7 +179,7 @@ export default function InsideModel() {
             <span className="aih-grad-text">it’s just very confident maths.</span>
           </>
         }
-        intro="You don’t need a PhD to understand how an LLM thinks. You need to have watched it think. Go ahead, poke it."
+        intro="See how an LLM thinks. Go ahead, poke it."
       />
 
       <div className="mt-12 space-y-4 md:mt-14">
@@ -190,7 +190,7 @@ export default function InsideModel() {
                 n="01"
                 label="next-token prediction"
                 title="It writes one token at a time"
-                caption="Every word is a bet. Turn the temperature up and watch it bet badly."
+                caption="Every word is a bet."
                 className="h-full min-h-[380px]"
               >
                 <NextToken />
@@ -204,7 +204,7 @@ export default function InsideModel() {
                 n="02"
                 label="attention"
                 title="It decides what to look at"
-                caption="Each word weighs every other word. That’s how “it” knows it means the agent."
+                caption="Hover a word to see what it looks at."
                 className="h-full min-h-[380px]"
               >
                 <AttentionViz />
@@ -219,7 +219,7 @@ export default function InsideModel() {
               n="03"
               label="embeddings"
               title="Meaning becomes geometry"
-              caption="Words with similar meanings live close together in vector space. Notice where “bugs” ended up."
+              caption="Similar meanings sit close together. Find “bugs”."
             >
               <div className="relative">
                 <EmbeddingGalaxy className="h-[360px] w-full md:h-[420px]" />

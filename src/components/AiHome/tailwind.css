@@ -187,6 +187,28 @@
   }
 }
 
+/* signal dot travelling along the journey path */
+.kk-ai .aih-travel {
+  animation: aih-travel 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes aih-travel {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+
+  8%,
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
 @keyframes aih-drift {
   0% {
     transform: translate3d(0, 0, 0) scale(1);

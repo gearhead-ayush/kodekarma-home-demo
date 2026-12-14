@@ -6,8 +6,8 @@ const SITE = 'https://www.kodekarma.dev';
 
 const NAV = [
   { label: 'Courses', href: `${SITE}/frontend/courses` },
-  { label: 'Live Sessions', href: '#live' },
-  { label: 'Roadmap', href: '#roadmap' },
+  { label: 'Live Sessions', href: `${SITE}/frontend/courses` },
+  { label: 'Roadmap', href: '#journey' },
   { label: 'Blog', href: `${SITE}/frontend/blogs` },
   { label: 'Pricing', href: `${SITE}/pricing` },
 ];

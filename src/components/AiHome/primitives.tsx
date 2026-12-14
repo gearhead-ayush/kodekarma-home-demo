@@ -52,7 +52,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cx('relative px-4 py-20 sm:px-6 md:py-24 lg:px-8', className)}
+      className={cx('relative px-4 py-14 sm:px-6 md:py-[72px] lg:px-8', className)}
     >
       <div className={cx('mx-auto w-full max-w-6xl', innerClassName)}>{children}</div>
     </section>
@@ -109,7 +109,7 @@ export function SectionHeading({
       <Eyebrow index={index}>{label}</Eyebrow>
       <h2
         id={id}
-        className="mt-5 font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-paper sm:text-[40px] md:text-[48px]"
+        className="mt-5 font-display text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-paper sm:text-[40px] md:text-[48px]"
       >
         {title}
       </h2>

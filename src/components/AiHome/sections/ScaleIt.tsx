@@ -28,7 +28,7 @@ const STAGES: Stage[] = [
     users: '100 users',
     short: '100',
     broke: null,
-    added: 'One app server and one database. That’s it, and that’s correct.',
+    added: 'One server, one database.',
     metrics: { latency: '45 ms', uptime: '99.0%', cost: '$20/mo' },
     bot: [
       { tag: '100 users', text: 'With **100 users**, one server and one database is perfect. Don’t over-engineer it.' },
@@ -38,8 +38,8 @@ const STAGES: Stage[] = [
   {
     users: '10k users',
     short: '10k',
-    broke: 'The single server hits 100% CPU at lunchtime.',
-    added: 'A load balancer spreads traffic across several stateless app servers.',
+    broke: 'One server melts.',
+    added: 'Load balancer + more servers.',
     metrics: { latency: '80 ms', uptime: '99.9%', cost: '$400/mo' },
     bot: [
       { tag: '10k users', text: 'At **10k users** one server melts. A **load balancer** spreads traffic across many.' },
@@ -49,8 +49,8 @@ const STAGES: Stage[] = [
   {
     users: '1M users',
     short: '1M',
-    broke: 'The database is drowning in the same reads, over and over.',
-    added: 'A Redis cache answers hot reads in microseconds. A CDN serves static files from the edge.',
+    broke: 'Database drowns in reads.',
+    added: 'Redis cache + CDN.',
     metrics: { latency: '60 ms', uptime: '99.95%', cost: '$6k/mo' },
     bot: [
       { tag: '1M users', text: 'The database is drowning in reads. A **cache** answers the hot ones in microseconds.' },
@@ -60,8 +60,8 @@ const STAGES: Stage[] = [
   {
     users: '10M users',
     short: '10M',
-    broke: 'Writes pile up and slow jobs time out requests.',
-    added: 'Sharded database with read replicas. Slow work moves to a queue and background workers.',
+    broke: 'Writes pile up.',
+    added: 'Sharding, replicas and a queue.',
     metrics: { latency: '90 ms', uptime: '99.99%', cost: '$48k/mo' },
     bot: [
       { tag: '10M users', text: 'At **10M users** writes pile up. **Sharding** splits the data across many databases.' },
@@ -71,8 +71,8 @@ const STAGES: Stage[] = [
   {
     users: '10M users + AI',
     short: '+ AI',
-    broke: 'Product wants an AI assistant. For all 10M users. By next quarter.',
-    added: 'An LLM gateway with a semantic cache, a GPU pool for inference, and a vector DB for retrieval.',
+    broke: 'Product wants AI. For everyone.',
+    added: 'LLM gateway, GPU pool, vector DB.',
     metrics: { latency: '600 ms TTFT', uptime: '99.95%', cost: '$140k/mo' },
     bot: [
       { tag: '+ AI', text: 'Now add AI. Same system design, new parts: an **LLM gateway**, a **GPU pool**, a **vector DB**.' },
@@ -196,7 +196,7 @@ export default function ScaleIt() {
             <span className="aih-grad-text">From 100 users to 10 million.</span>
           </>
         }
-        intro="Every big system started as one server. Push it through each growth stage and watch what breaks, what you add, and why. That’s system design. Then we add AI."
+        intro="See what breaks at each stage, what you add, and why. Then add AI."
       />
 
       <Reveal className="mt-12 md:mt-14">
@@ -324,7 +324,7 @@ export default function ScaleIt() {
                   ) : (
                     <p className="mt-3 text-[14px] leading-relaxed text-paper">
                       <span className="mr-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-signal">status</span>
-                      Everything works. Enjoy it while it lasts.
+                      All good. For now.
                     </p>
                   )}
                   <p className="mt-3 text-[14px] leading-relaxed text-paper-muted">

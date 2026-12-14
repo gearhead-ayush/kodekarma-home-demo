@@ -153,7 +153,7 @@ export default function HeroAgentEditor() {
               animate={{ opacity: 1, height: 17 }}
               transition={{ duration: 0.35 }}
               className={cx(
-                'flex whitespace-pre pr-4',
+                'flex overflow-hidden whitespace-pre pr-4',
                 line.added && 'bg-signal/10 shadow-[inset_2px_0_0_#22D3EE]'
               )}
             >

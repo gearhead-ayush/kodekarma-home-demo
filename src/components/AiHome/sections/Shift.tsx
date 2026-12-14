@@ -60,7 +60,7 @@ export default function Shift() {
             <span className="aih-grad-text">Wrong question.</span>
           </>
         }
-        intro="The right one is: “what do I do now that the robot writes the boilerplate?” Short answer: the interesting parts. Here’s what moved."
+        intro="AI writes the boilerplate now. Here’s what’s left for you."
       />
 
       <div className="mt-12 md:mt-14">

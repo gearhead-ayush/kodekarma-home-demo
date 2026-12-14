@@ -9,7 +9,7 @@ import {
   useScroll,
 } from 'framer-motion';
 import { Aurora, cx, Section, SectionHeading, seeded } from '../primitives';
-import { SKILLS, SKILL_EDGES, TRACKS, type Skill, type SkillId } from '../data';
+import { COURSES, SKILLS, SKILL_EDGES, type Skill, type SkillId } from '../data';
 
 const W = 1000;
 const H = 640;
@@ -44,7 +44,7 @@ function useCloud() {
 }
 
 function SkillDetail({ skill }: { skill: Skill }) {
-  const tracks = TRACKS.filter((t) => t.skills.includes(skill.id));
+  const tracks = COURSES.filter((t) => t.skills.includes(skill.id));
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -103,7 +103,7 @@ export default function SkillMap() {
             <span className="aih-grad-text">One engineer.</span>
           </>
         }
-        intro="System design on the left, AI engineering on the right. They meet at the top, in AI system design, where the most interesting work is. Install from the bottom up, no --force required."
+        intro="System design on the left. AI on the right. They meet at the top."
       />
 
       <div className="mt-12 grid gap-8 md:mt-14 lg:grid-cols-[1fr_340px] lg:gap-12">

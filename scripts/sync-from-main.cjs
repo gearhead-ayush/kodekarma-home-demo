@@ -22,6 +22,17 @@ fs.rmSync(dest, { recursive: true, force: true });
 fs.cpSync(src, dest, { recursive: true });
 console.log(`copied ${src} -> ${dest}`);
 
+// The pricing page needs the full app (payments, auth): not part of this homepage-only demo.
+fs.rmSync(path.join(dest, 'pricing'), { recursive: true, force: true });
+
+// Public avatars (learner photos + Chirag's portrait)
+const pubSrc = path.join(mainRepo, 'public');
+const pubDest = path.join(__dirname, '..', 'public');
+fs.readdirSync(pubSrc)
+  .filter((f) => /^avatar_.*\.(png|webp)$/.test(f))
+  .forEach((f) => fs.copyFileSync(path.join(pubSrc, f), path.join(pubDest, f)));
+console.log('copied public avatars');
+
 const dataPath = path.join(dest, 'data.ts');
 let d = fs.readFileSync(dataPath, 'utf8');
 
@@ -36,7 +47,7 @@ const links = d
 d = d.slice(0, start) + links + d.slice(end);
 
 // 2. avatars -> base-path aware
-d = d.replace(/avatar: '\/(avatar_[a-z]+\.png)'/g, 'avatar: `${BASE}/$1`');
+d = d.replace(/avatar: '\/(avatar_[a-z]+\.(?:png|webp))'/g, 'avatar: `${BASE}/$1`');
 if (!d.includes('const BASE =')) {
   d = d.replace(
     'export const LINKS = {',

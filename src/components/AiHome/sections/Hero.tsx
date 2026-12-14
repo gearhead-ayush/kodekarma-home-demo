@@ -14,8 +14,8 @@ const HeroAgentEditor = dynamic(() => import('./HeroAgentEditor'), {
 const NeuralField = dynamic(() => import('../visuals/NeuralField'), { ssr: false });
 const KarmaBot = dynamic(() => import('../visuals/KarmaBot'), { ssr: false });
 
-const LINE_A = 'Engineers who design systems and build with AI will replace those who don’t.';
-const LINE_B = 'Become the first kind.';
+const LINE_A = 'Design systems. Build with AI.';
+const LINE_B = 'Stay irreplaceable.';
 const WORD_STEP = 0.075;
 
 /** Headline that arrives like a model's token stream (word by word, de-blurring). */
@@ -65,7 +65,7 @@ export default function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-6 font-display text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] text-paper [text-wrap:balance] sm:text-[46px] lg:text-[52px]"
+            className="mt-6 font-display text-[38px] font-semibold leading-[1.12] tracking-[-0.02em] text-paper [text-wrap:balance] sm:text-[50px] lg:text-[58px]"
           >
             <Streamed text={LINE_A} start={0.15} />{' '}
             <motion.span
@@ -96,18 +96,16 @@ export default function Hero() {
             transition={{ delay: tail + 0.1, duration: 0.6 }}
           >
             <p className="mt-7 max-w-xl text-[16px] leading-relaxed text-paper-muted">
-              AI isn&apos;t coming for your job. It&apos;s coming for the{' '}
-              <span className="text-paper">boring parts</span> of it. KodeKarma teaches the two
-              skills that are left: <span className="text-paper">system design</span> (scale,
-              caching, queues, databases) and <span className="text-paper">AI engineering</span>{' '}
-              (LLMs, RAG, agents, evals), and how to combine them to build systems that hold up.
+              Learn <span className="text-paper">system design</span> and{' '}
+              <span className="text-paper">AI engineering</span>, together. Build systems that
+              scale, with AI inside.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href={LINKS.courses} className="aih-btn-primary">
                 Explore courses <ArrowRight />
               </Link>
-              <Link href="#live" className="aih-btn-ghost">
+              <Link href={LINKS.live} className="aih-btn-ghost">
                 Join a live session
               </Link>
             </div>

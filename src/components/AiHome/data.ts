@@ -11,7 +11,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export const LINKS = {
   courses: 'https://www.kodekarma.dev/frontend/courses', // TODO: AI course catalogue
-  live: '#live', // TODO: live-sessions page / booking flow
+  live: 'https://www.kodekarma.dev/frontend/courses', // TODO: live-sessions page / booking flow
   pricing: 'https://www.kodekarma.dev/pricing',
   about: 'https://www.kodekarma.dev/company/about',
   contact: 'https://www.kodekarma.dev/company/contact-us',
@@ -28,32 +28,32 @@ export const SOCIAL = [
   { label: 'X', href: 'https://x.com/engineerchirag', members: '2k+' },
 ];
 
+/* ---------------- Instructor ---------------- */
+
+/** Chirag Goel: details carried over from the previous homepage's mentorship section. */
+export const INSTRUCTOR = {
+  name: 'Chirag Goel',
+  handle: '@engineerchirag',
+  role: 'Engineering Manager @ Google',
+  avatar: `${BASE}/avatar_chirag.webp`,
+  tags: ['Engineering Manager @ Google', 'Staff Engineer', 'System Design expert'],
+  stats: [
+    { value: '10+', label: 'years in engineering' },
+    { value: '100k+', label: 'students mentored' },
+    { value: '30k+', label: 'on YouTube' },
+    { value: '50k+', label: 'on LinkedIn' },
+  ],
+  youtube: 'https://www.youtube.com/engineerchirag',
+  linkedin: 'https://www.linkedin.com/in/engineerchirag/',
+};
+
 /* ---------------- 01 · What changed ---------------- */
 
 export const SHIFT_ROWS = [
-  {
-    label: 'how you write code',
-    before: 'Typing every line by hand. Stack Overflow open in tab #47.',
-    after:
-      'Orchestrating agents that write, test and refactor, then reviewing them like a slightly suspicious tech lead.',
-  },
-  {
-    label: 'how you think about scale',
-    before: 'One server, one database, and a prayer.',
-    after: 'Load balancers, caches, queues and GPUs, each one placed on purpose.',
-  },
-  {
-    label: 'what you build',
-    before: 'CRUD app #3. With a dark-mode toggle this time.',
-    after:
-      'RAG pipelines and agents on a backbone that survives real traffic. Software that reasons. (Mostly.)',
-  },
-  {
-    label: 'what makes you senior',
-    before: 'Knowing a framework’s API by heart.',
-    after:
-      'Designing systems for 10M users, and knowing when the model inside them is confidently wrong.',
-  },
+  { label: 'how you write code', before: 'Typing every line by hand.', after: 'Orchestrating AI agents.' },
+  { label: 'how you scale', before: 'One server and a prayer.', after: 'Load balancers, caches, queues.' },
+  { label: 'what you build', before: 'CRUD apps.', after: 'RAG pipelines and AI agents.' },
+  { label: 'what makes you senior', before: 'Knowing an API by heart.', after: 'Designing for 10M users, with AI inside.' },
 ];
 
 /* ---------------- 03 · Skill map ---------------- */
@@ -330,171 +330,56 @@ export const SKILL_EDGES: Array<[SkillId, SkillId]> = [
   ['evals', 'ship'],
 ];
 
-/* ---------------- 04 · Tracks ---------------- */
+/* ---------------- 05 · Journey: the courses ---------------- */
 
-export interface Track {
-  id: string;
+export interface Course {
+  id: 'frontend-sd' | 'backend-sd' | 'ai-engineering' | 'ai-sd';
   title: string;
-  promise: string;
-  level: 1 | 2 | 3;
-  levelLabel: string;
-  /** TODO: confirm real durations / module counts. */
-  duration: string;
-  modules: number;
-  build: string;
+  /** What you'll be able to do, in one short line. */
+  outcome: string;
+  topics: string[];
+  /** Skill-map nodes this course covers (drives "covered in →" on the skill map). */
   skills: SkillId[];
   href: string;
 }
 
-export const TRACKS: Track[] = [
+/** The KodeKarma course line-up: system design + AI only. TODO: link each to its real course page. */
+export const COURSES: Course[] = [
   {
-    id: 'system-design-foundations',
-    title: 'System Design Foundations',
-    promise: 'Start here. The ideas every large system is built on.',
-    level: 1,
-    levelLabel: 'Beginner → Intermediate',
-    duration: '6 weeks',
-    modules: 20,
-    build:
-      'Design docs for a URL shortener, a chat app and a news feed, reviewed live by practitioners.',
+    id: 'frontend-sd',
+    title: 'Frontend System Design',
+    outcome: 'Design fast, scalable UIs.',
+    topics: ['rendering patterns', 'state & caching', 'performance'],
+    skills: ['sdbasics', 'caching', 'apis'],
+    href: LINKS.courses,
+  },
+  {
+    id: 'backend-sd',
+    title: 'Backend System Design',
+    outcome: 'Design systems for millions of users.',
+    topics: ['load balancing', 'databases & sharding', 'queues'],
     skills: ['sdbasics', 'caching', 'data', 'queues', 'apis'],
     href: LINKS.courses,
   },
   {
-    id: 'ai-assisted-coding',
-    title: 'AI-Assisted Coding',
-    promise: 'Change how you work this week, not “someday”.',
-    level: 1,
-    levelLabel: 'All levels',
-    duration: '2 weeks',
-    modules: 8,
-    build:
-      'A full feature shipped end-to-end with a coding agent: spec, plan, diff, tests, review.',
-    skills: ['coding', 'fundamentals'],
+    id: 'ai-engineering',
+    title: 'AI Engineering',
+    outcome: 'Build with LLMs, RAG and agents.',
+    topics: ['LLMs & prompting', 'RAG', 'agents & evals'],
+    skills: ['fundamentals', 'prompting', 'coding', 'rag', 'agents', 'evals'],
     href: LINKS.courses,
   },
   {
-    id: 'llm-engineering',
-    title: 'LLM Engineering',
-    promise: 'Go from “I called the API” to “I engineered around it”.',
-    level: 2,
-    levelLabel: 'Beginner → Intermediate',
-    duration: '5 weeks',
-    modules: 18,
-    build:
-      'A streaming chat app with retrieval over your own docs, structured outputs and a cost dashboard.',
-    skills: ['fundamentals', 'prompting', 'rag'],
-    href: LINKS.courses,
-  },
-  {
-    id: 'ai-agents',
-    title: 'Build AI Agents',
-    promise: 'Software that plans, calls tools, and owns up when it’s wrong.',
-    level: 2,
-    levelLabel: 'Intermediate',
-    duration: '5 weeks',
-    modules: 16,
-    build:
-      'A research agent with MCP tools, memory, guardrails and a trace viewer to debug every step.',
-    skills: ['agents', 'evals', 'apis'],
-    href: LINKS.courses,
-  },
-  {
-    id: 'ai-system-design',
+    id: 'ai-sd',
     title: 'AI System Design',
-    promise:
-      'The capstone, where both halves meet: design ChatGPT, Copilot and AI search at scale.',
-    level: 3,
-    levelLabel: 'Advanced',
-    duration: '6 weeks',
-    modules: 20,
-    build:
-      'Production-grade design docs for an AI assistant, a coding copilot and an AI search engine.',
-    skills: ['sysdesign', 'evals', 'ship', 'caching', 'queues'],
+    outcome: 'Design AI products at scale.',
+    topics: ['LLM serving', 'semantic caching', 'cost & guardrails'],
+    skills: ['sysdesign', 'evals', 'ship'],
     href: LINKS.courses,
   },
 ];
 
-/* ---------------- What you'll design ---------------- */
-
-export interface DesignProblem {
-  title: string;
-  pitch: string;
-  concepts: string[];
-  level: 1 | 2 | 3;
-}
-
-/** Classic system design problems covered in the tracks. ("-style" = inspired by, not affiliated.) */
-export const CLASSIC_PROBLEMS: DesignProblem[] = [
-  { title: 'URL shortener', pitch: 'Billions of links, millisecond redirects.', concepts: ['base62 IDs', 'key-value store', 'caching'], level: 1 },
-  { title: 'Distributed rate limiter', pitch: 'Protect every API, fairly, across many servers.', concepts: ['token bucket', 'Redis', 'sliding window'], level: 1 },
-  { title: 'WhatsApp-style chat', pitch: 'Real-time delivery, online presence, two billion people.', concepts: ['WebSockets', 'fan-out', 'presence'], level: 2 },
-  { title: 'Instagram-style feed', pitch: 'A personalised feed that loads instantly.', concepts: ['fan-out on write', 'ranking', 'CDN'], level: 2 },
-  { title: 'Uber-style dispatch', pitch: 'Match riders and drivers in real time.', concepts: ['geo-indexing', 'event streams', 'consistency'], level: 3 },
-  { title: 'YouTube-style streaming', pitch: 'Video for millions, without the buffering wheel.', concepts: ['transcoding', 'CDN', 'adaptive bitrate'], level: 3 },
-];
-
-/** AI-era system design problems: the same fundamentals, plus a model in the loop. */
-export const AI_PROBLEMS: DesignProblem[] = [
-  { title: 'ChatGPT-style assistant', pitch: 'Streaming answers for 10M daily users.', concepts: ['token streaming', 'KV cache', 'GPU batching'], level: 3 },
-  { title: 'AI code copilot', pitch: 'Suggestions in under 300 ms, on every keystroke.', concepts: ['latency budgets', 'context retrieval', 'speculative decoding'], level: 3 },
-  { title: 'AI search engine', pitch: 'Answers with citations from the live web.', concepts: ['hybrid search', 'reranking', 'semantic cache'], level: 3 },
-  { title: 'RAG over 10M documents', pitch: 'Grounded answers from your company’s own data.', concepts: ['chunking', 'vector DB', 'evals'], level: 2 },
-];
-
-/* ---------------- 05 · Live sessions ---------------- */
-
-/**
- * PLACEHOLDER: sample topics only. Replace titles, hosts, dates and links
- * with the real schedule (ideally fetched from the DB).
- */
-export const LIVE_SESSIONS = [
-  {
-    title: 'Build a RAG app from zero to deployed, live',
-    format: 'Live build',
-    duration: '90 min',
-    host: '[Host name]',
-    when: '[Date] · [Time IST]',
-  },
-  {
-    title: 'Design WhatsApp-scale chat, live: queues, presence and fan-out',
-    format: 'System design',
-    duration: '90 min',
-    host: '[Host name]',
-    when: '[Date] · [Time IST]',
-  },
-  {
-    title: 'Agents that don’t loop forever: tool design in practice',
-    format: 'Workshop',
-    duration: '2 hrs',
-    host: '[Host name]',
-    when: '[Date] · [Time IST]',
-  },
-  {
-    title: 'Designing ChatGPT-scale systems: latency, cost, caching',
-    format: 'Deep dive',
-    duration: '90 min',
-    host: '[Host name]',
-    when: '[Date] · [Time IST]',
-  },
-];
-
-export const LIVE_PERKS = [
-  {
-    title: 'Build along, live',
-    text: 'Code with the host in real time. No pre-recorded “and then magic happens” edits.',
-  },
-  {
-    title: 'Real-time Q&A',
-    text: 'Open Q&A with practitioners. “Why is my agent looping?” is a perfectly valid question.',
-  },
-  {
-    title: 'Keep the receipts',
-    text: 'Code, notes and resources from every session. [PLACEHOLDER: confirm recordings policy]',
-  },
-];
-
-/* ---------------- 05 · Proof ---------------- */
+/* ---------------- 06 · Proof ---------------- */
 
 /** Real figures carried over from the previous homepage. */
 export const STATS = [
@@ -585,48 +470,27 @@ export const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-/* ---------------- 05 · Manifesto ---------------- */
-
-export const MANIFESTO = [
-  'The job didn’t disappear. It moved up a layer.',
-  'The engineers who thrive next won’t be the ones who type the fastest. The model types faster anyway.',
-  'They’ll be the ones who can design systems that survive real traffic, know what to hand to a model, and prove it works.',
-  'That’s a skill. Skills can be learned.',
-];
-
 /* ---------------- 06 · FAQ ---------------- */
 
 export const FAQS = [
   {
-    q: 'Do I need a machine learning or maths background?',
-    a: 'No. AI engineering is mostly software engineering: APIs, data, systems, testing. You won’t be training models from scratch or deriving backprop on a whiteboard. When a concept needs maths (embeddings, similarity, sampling), we teach the intuition with code. If you can centre a div, you can build a RAG pipeline. Arguably the div is harder.',
-  },
-  {
-    q: 'How does pricing work?',
-    a: 'Courses and live sessions are paid, because good teaching (and GPUs) cost money. [PLACEHOLDER: describe the model: per course, bundle or membership, plus any free preview lessons.] Full details are on the pricing page.',
-  },
-  {
-    q: 'What happens in a live session?',
-    a: 'A practitioner builds or designs something real on screen while you follow along, then stays for open Q&A. Small enough to ask questions, structured enough to actually learn something. [PLACEHOLDER: confirm format, batch size and recordings policy.]',
+    q: 'Do I need an ML or maths background?',
+    a: 'No. If you can build a web app, you can learn this. We teach the intuition with code, not equations.',
   },
   {
     q: 'Why system design and AI together?',
-    a: 'Because that’s what the job now is. Every serious AI product is a distributed system: load balancers, caches, queues and databases, with a model in the middle. Engineers who only know prompts can’t make it scale, and engineers who only know system design can’t make it smart. We teach both, then put them together in AI system design.',
+    a: 'Every real AI product is a distributed system with a model inside. You need both to build one.',
   },
   {
     q: 'Who is this for?',
-    a: 'Software engineers with 0–8 years of experience who can feel the job changing and want a clear plan; students and fresh grads who want to start their career on the right side of the shift; engineers levelling up to senior, where system design is the bar; and engineers moving into AI engineering: LLM apps, agents and AI infrastructure.',
+    a: 'Engineers with 0–8 years of experience, students, and anyone moving into senior or AI engineering roles.',
   },
   {
-    q: 'How is this different from YouTube tutorials?',
-    a: 'Tutorials show you someone else building, at 2× speed, while you nod along. Here you build it yourself, in order, with every track ending in a real project, and live sessions where you can ask an actual practitioner why your agent is stuck in a loop. Less nodding, more shipping.',
+    q: 'How does pricing work?',
+    a: 'Courses and live sessions are paid. [PLACEHOLDER: pricing model and any free previews.] Details on the pricing page.',
   },
   {
-    q: 'I already know JavaScript and React. Is that wasted?',
-    a: 'Not even slightly. It’s your unfair advantage. Most AI products are web products: streaming UIs, tool servers, APIs. The tracks build on what you already know and add the AI layer on top.',
-  },
-  {
-    q: 'Won’t all of this be outdated in six months?',
-    a: 'The tools will change (probably next Tuesday). The fundamentals won’t: context, retrieval, agents, evals, system design. We teach the principles that survive model upgrades, and keep the tooling current as it moves.',
+    q: 'What happens in a live session?',
+    a: 'A practitioner designs or builds something live, you follow along, then open Q&A. [PLACEHOLDER: recordings policy.]',
   },
 ];

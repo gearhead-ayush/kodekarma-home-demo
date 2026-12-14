@@ -24,8 +24,8 @@ const COLUMNS = [
     title: 'Learn',
     links: [
       { label: 'AI courses', href: LINKS.courses },
-      { label: 'Live sessions', href: '#live' },
-      { label: 'The roadmap', href: '#roadmap' },
+      { label: 'Live sessions', href: LINKS.live },
+      { label: 'Roadmap', href: '#journey' },
       { label: 'Skill map', href: '#skills' },
       { label: 'Blog', href: LINKS.blog },
     ],
@@ -100,8 +100,7 @@ export default function AiFooter() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-paper-muted">
-              Where engineers learn system design and AI engineering, together. No robots were
-              harmed in the making of these courses.
+              System design + AI, for engineers.
             </p>
 
             <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-signal/20 bg-signal/[0.06] px-3 py-1 font-mono text-[11px] text-paper-muted">

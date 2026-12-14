@@ -12,10 +12,10 @@ export default function Faq() {
     <Section id="faq" labelledBy="faq-title">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <Reveal>
-          <Eyebrow index="10">faq</Eyebrow>
+          <Eyebrow index="07">faq</Eyebrow>
           <h2
             id="faq-title"
-            className="mt-5 font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.04em] text-paper md:text-[44px]"
+            className="mt-5 font-display text-[32px] font-semibold leading-[1.08] tracking-[-0.02em] text-paper md:text-[44px]"
           >
             Fair <span className="aih-grad-text">questions.</span>
           </h2>
